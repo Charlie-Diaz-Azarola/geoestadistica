@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Puntos de interés · Santa María Magdalena · Ciempozuelos · Geoestadística de la Diócesis de Getafe</title>
 <meta name="description" content="Entidades religiosas no católicas y centros educativos en el territorio de la parroquia Santa María Magdalena (Ciempozuelos)">
-<link rel="stylesheet" href="../../../../../assets/estilo.css?v=356bf9c7">
+<link rel="stylesheet" href="../../../../../assets/estilo.css?v=acb505ae">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 </head>
 <body>
 <header><div class="ancho"><a href="../../../../../index.html"><h1>Geoestadística de la Diócesis de Getafe</h1></a><p class="sub">Arciprestazgos y parroquias de la Diócesis de Getafe</p></div></header>
@@ -19,8 +20,8 @@
 <select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option></select></div>
 <section class="puntos" id="entidades">
 <h3>Entidades religiosas no católicas</h3>
-<figure class="puntos-mapa"><a href="../../../../puntos-de-interes/entidades/024.jpg"><img src="../../../../puntos-de-interes/entidades/024.jpg" alt="Mapa de entidades religiosas no católicas en el territorio de la parroquia Santa María Magdalena"></a>
-<figcaption>El punto rojo marca la ubicación de la parroquia.</figcaption></figure>
+<figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-entidades" role="application" aria-label="Mapa de entidades religiosas no católicas en el territorio de la parroquia Santa María Magdalena"></div>
+<figcaption>El punto rojo marca la ubicación de la parroquia y los puntos naranjas, la de cada entidad religiosa.</figcaption></figure>
 <p>5 entidades religiosas no católicas en el territorio de la parroquia.</p>
 <h4>Evangélicos (3)</h4>
 <ul class="puntos-lista">
@@ -40,8 +41,8 @@
 </section>
 <section class="puntos" id="centros">
 <h3>Centros educativos</h3>
-<figure class="puntos-mapa"><a href="../../../../puntos-de-interes/centros/024.jpg"><img src="../../../../puntos-de-interes/centros/024.jpg" alt="Mapa de centros educativos en el territorio de la parroquia Santa María Magdalena"></a>
-<figcaption>El punto rojo marca la ubicación de la parroquia.</figcaption></figure>
+<figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-centros" role="application" aria-label="Mapa de centros educativos en el territorio de la parroquia Santa María Magdalena"></div>
+<figcaption>El punto rojo marca la ubicación de la parroquia y los puntos azules, la de cada centro educativo.</figcaption></figure>
 <p>14 centros educativos en el territorio de la parroquia (público: 8, privado: 4, privado concertado: 2).</p>
 <div class="tabla"><table class="desarrollos">
 <thead><tr><th>Centro</th><th>Tipo</th><th>Titularidad</th><th>Domicilio</th><th>Web</th></tr></thead>
@@ -63,10 +64,16 @@
 </tbody></table></div>
 <p class="nota">Fuente: registro de centros educativos de la Comunidad de Madrid. Solo se recogen los centros en situación de alta.</p>
 </section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="territorio.js"></script>
+<script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["entidades"] = {"color":"#e66c00","parroquia":"#a50f15","puntos":[{"n":"Comunidad Musulmana de Ciempozuelos","lat":40.15726,"lng":-3.62393},{"n":"Iglesia Centro Cristiano El Renuevo de Ciempozuelos","lat":40.16371,"lng":-3.635643},{"n":"Iglesia Evangélica Filadelfia","lat":40.16265,"lng":-3.619167},{"n":"Iglesia Evangélica Gran Rey de Madrid Asambleas de Dios","lat":40.159447,"lng":-3.615487},{"n":"Salón del Reino de los Testigos Cristianos de Jehová","lat":40.157449,"lng":-3.630099}]};</script>
+<script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["centros"] = {"color":"#0b3d91","parroquia":"#a50f15","puntos":[{"n":"VENTURA RODRIGUEZ","lat":40.156516,"lng":-3.627607},{"n":"JUAN CARLOS I","lat":40.153646,"lng":-3.620254},{"n":"VIRGEN DEL CONSUELO","lat":40.1565,"lng":-3.620597},{"n":"SAN JUAN DE DIOS","lat":40.159265,"lng":-3.610547},{"n":"ANDRES SEGOVIA","lat":40.16592,"lng":-3.622984},{"n":"CIEMPOZUELOS","lat":40.158835,"lng":-3.618645},{"n":"ARCO IRIS","lat":40.159628,"lng":-3.623655},{"n":"COLORINES","lat":40.154228,"lng":-3.624192},{"n":"ELOY SAAVEDRA","lat":40.152682,"lng":-3.626808},{"n":"MI BICHITO","lat":40.155529,"lng":-3.630251},{"n":"FRANCISCO UMBRAL","lat":40.161572,"lng":-3.627266},{"n":"BLANCAS Y NEGRAS","lat":40.160087,"lng":-3.620395},{"n":"PIO PIO 4","lat":40.136393,"lng":-3.652906},{"n":"CARACOL COL COL","lat":40.153277,"lng":-3.630195}]};</script>
+<script src="../../../../../assets/mapa-puntos.js?v=dc5b86f2"></script>
 <script>
 (function () {
   var s = document.getElementById('tipo-puntos'), b = document.querySelectorAll('section.puntos');
-  function ver() { for (var i = 0; i < b.length; i++) b[i].hidden = b[i].id !== s.value; }
+  function ver() { for (var i = 0; i < b.length; i++) b[i].hidden = b[i].id !== s.value;
+    if (window.mapaPuntos) window.mapaPuntos(s.value); }
   var h = location.hash.slice(1);
   for (var i = 0; i < s.options.length; i++) if (s.options[i].value === h) s.value = h;
   s.addEventListener('change', function () { ver(); history.replaceState(null, '', '#' + s.value); });

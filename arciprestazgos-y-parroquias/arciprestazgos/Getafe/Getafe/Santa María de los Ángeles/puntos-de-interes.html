@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Puntos de interés · Santa María de los Ángeles · Getafe · Geoestadística de la Diócesis de Getafe</title>
 <meta name="description" content="Entidades religiosas no católicas y centros educativos en el territorio de la parroquia Santa María de los Ángeles (Getafe)">
-<link rel="stylesheet" href="../../../../../assets/estilo.css?v=356bf9c7">
+<link rel="stylesheet" href="../../../../../assets/estilo.css?v=acb505ae">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 </head>
 <body>
 <header><div class="ancho"><a href="../../../../../index.html"><h1>Geoestadística de la Diócesis de Getafe</h1></a><p class="sub">Arciprestazgos y parroquias de la Diócesis de Getafe</p></div></header>
@@ -23,8 +24,8 @@
 </section>
 <section class="puntos" id="centros">
 <h3>Centros educativos</h3>
-<figure class="puntos-mapa"><a href="../../../../puntos-de-interes/centros/046.jpg"><img src="../../../../puntos-de-interes/centros/046.jpg" alt="Mapa de centros educativos en el territorio de la parroquia Santa María de los Ángeles"></a>
-<figcaption>El punto rojo marca la ubicación de la parroquia.</figcaption></figure>
+<figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-centros" role="application" aria-label="Mapa de centros educativos en el territorio de la parroquia Santa María de los Ángeles"></div>
+<figcaption>El punto rojo marca la ubicación de la parroquia y los puntos azules, la de cada centro educativo.</figcaption></figure>
 <p>10 centros educativos en el territorio de la parroquia (público: 7, privado: 2, privado concertado: 1).</p>
 <div class="tabla"><table class="desarrollos">
 <thead><tr><th>Centro</th><th>Tipo</th><th>Titularidad</th><th>Domicilio</th><th>Web</th></tr></thead>
@@ -42,10 +43,15 @@
 </tbody></table></div>
 <p class="nota">Fuente: registro de centros educativos de la Comunidad de Madrid. Solo se recogen los centros en situación de alta.</p>
 </section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="territorio.js"></script>
+<script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["centros"] = {"color":"#0b3d91","parroquia":"#a50f15","puntos":[{"n":"SESEÑA Y BENAVENTE","lat":40.326854,"lng":-3.737796},{"n":"NUESTRA SEÑORA DE LA ESPERANZA","lat":40.313553,"lng":-3.739675},{"n":"ALTAIR","lat":40.315281,"lng":-3.741448},{"n":"ICARO","lat":40.315943,"lng":-3.742185},{"n":"VICENTE FERRER","lat":40.32068,"lng":-3.738164},{"n":"SANTA MADRE MARAVILLAS","lat":40.32157,"lng":-3.739986},{"n":"BABY LUNA","lat":40.321395,"lng":-3.736241},{"n":"EL BERCIAL","lat":40.327075,"lng":-3.731336},{"n":"ELISA SORIANO FISCHER","lat":40.320571,"lng":-3.742647},{"n":"LA CASITA DE NOA","lat":40.318771,"lng":-3.739473}]};</script>
+<script src="../../../../../assets/mapa-puntos.js?v=dc5b86f2"></script>
 <script>
 (function () {
   var s = document.getElementById('tipo-puntos'), b = document.querySelectorAll('section.puntos');
-  function ver() { for (var i = 0; i < b.length; i++) b[i].hidden = b[i].id !== s.value; }
+  function ver() { for (var i = 0; i < b.length; i++) b[i].hidden = b[i].id !== s.value;
+    if (window.mapaPuntos) window.mapaPuntos(s.value); }
   var h = location.hash.slice(1);
   for (var i = 0; i < s.options.length; i++) if (s.options[i].value === h) s.value = h;
   s.addEventListener('change', function () { ver(); history.replaceState(null, '', '#' + s.value); });

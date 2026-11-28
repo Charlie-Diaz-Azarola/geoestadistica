@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Puntos de interés · Santo Cristo de la Misericordia · Boadilla del Monte · Geoestadística de la Diócesis de Getafe</title>
 <meta name="description" content="Entidades religiosas no católicas y centros educativos en el territorio de la parroquia Santo Cristo de la Misericordia (Boadilla del Monte)">
-<link rel="stylesheet" href="../../../../../assets/estilo.css?v=356bf9c7">
+<link rel="stylesheet" href="../../../../../assets/estilo.css?v=acb505ae">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 </head>
 <body>
 <header><div class="ancho"><a href="../../../../../index.html"><h1>Geoestadística de la Diócesis de Getafe</h1></a><p class="sub">Arciprestazgos y parroquias de la Diócesis de Getafe</p></div></header>
@@ -23,8 +24,8 @@
 </section>
 <section class="puntos" id="centros">
 <h3>Centros educativos</h3>
-<figure class="puntos-mapa"><a href="../../../../puntos-de-interes/centros/116.jpg"><img src="../../../../puntos-de-interes/centros/116.jpg" alt="Mapa de centros educativos en el territorio de la parroquia Santo Cristo de la Misericordia"></a>
-<figcaption>El punto rojo marca la ubicación de la parroquia.</figcaption></figure>
+<figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-centros" role="application" aria-label="Mapa de centros educativos en el territorio de la parroquia Santo Cristo de la Misericordia"></div>
+<figcaption>El punto rojo marca la ubicación de la parroquia y los puntos azules, la de cada centro educativo.</figcaption></figure>
 <p>15 centros educativos en el territorio de la parroquia (privado: 7, público: 5, privado concertado: 3).</p>
 <div class="tabla"><table class="desarrollos">
 <thead><tr><th>Centro</th><th>Tipo</th><th>Titularidad</th><th>Domicilio</th><th>Web</th></tr></thead>
@@ -47,10 +48,15 @@
 </tbody></table></div>
 <p class="nota">Fuente: registro de centros educativos de la Comunidad de Madrid. Solo se recogen los centros en situación de alta.</p>
 </section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="territorio.js"></script>
+<script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["centros"] = {"color":"#0b3d91","parroquia":"#a50f15","puntos":[{"n":"FEDERICO GARCIA LORCA","lat":40.407236,"lng":-3.897832},{"n":"TAKARA","lat":40.406807,"lng":-3.896247},{"n":"ARQUITECTO VENTURA RODRIGUEZ","lat":40.409219,"lng":-3.893062},{"n":"AGORA","lat":40.401739,"lng":-3.894625},{"n":"CASVI-BOADILLA","lat":40.421828,"lng":-3.89825},{"n":"MUCHOS PEQUES","lat":40.413944,"lng":-3.894881},{"n":"COLEGIO QUERCUS","lat":40.40432,"lng":-3.902131},{"n":"COLEGIO HELADE","lat":40.407872,"lng":-3.893657},{"n":"ALBENIZ V","lat":40.406816,"lng":-3.900974},{"n":"PEQUEÑOS SUEÑOS","lat":40.398572,"lng":-3.891731},{"n":"NEMOMARLIN BOADILLA DEL MONTE","lat":40.422095,"lng":-3.896333},{"n":"CENTRO ACADEMICO DE ENTRENADORES DE FUTBOL DE BOADILLA DEL MONTE","lat":40.405383,"lng":-3.9033},{"n":"UNYVERSIA ACADEF CENTRO DE ESTUIDOS SUPERIORES","lat":40.405558,"lng":-3.902866},{"n":"ISABEL LA CATOLICA","lat":40.410624,"lng":-3.911573},{"n":"CESUR HELADE","lat":40.407872,"lng":-3.893657}]};</script>
+<script src="../../../../../assets/mapa-puntos.js?v=dc5b86f2"></script>
 <script>
 (function () {
   var s = document.getElementById('tipo-puntos'), b = document.querySelectorAll('section.puntos');
-  function ver() { for (var i = 0; i < b.length; i++) b[i].hidden = b[i].id !== s.value; }
+  function ver() { for (var i = 0; i < b.length; i++) b[i].hidden = b[i].id !== s.value;
+    if (window.mapaPuntos) window.mapaPuntos(s.value); }
   var h = location.hash.slice(1);
   for (var i = 0; i < s.options.length; i++) if (s.options[i].value === h) s.value = h;
   s.addEventListener('change', function () { ver(); history.replaceState(null, '', '#' + s.value); });

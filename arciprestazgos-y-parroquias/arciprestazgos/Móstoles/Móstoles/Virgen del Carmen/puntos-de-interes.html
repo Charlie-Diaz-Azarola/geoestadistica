@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Puntos de interés · Virgen del Carmen · Móstoles · Geoestadística de la Diócesis de Getafe</title>
 <meta name="description" content="Entidades religiosas no católicas y centros educativos en el territorio de la parroquia Virgen del Carmen (Móstoles)">
-<link rel="stylesheet" href="../../../../../assets/estilo.css?v=356bf9c7">
+<link rel="stylesheet" href="../../../../../assets/estilo.css?v=acb505ae">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 </head>
 <body>
 <header><div class="ancho"><a href="../../../../../index.html"><h1>Geoestadística de la Diócesis de Getafe</h1></a><p class="sub">Arciprestazgos y parroquias de la Diócesis de Getafe</p></div></header>
@@ -19,8 +20,8 @@
 <select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option></select></div>
 <section class="puntos" id="entidades">
 <h3>Entidades religiosas no católicas</h3>
-<figure class="puntos-mapa"><a href="../../../../puntos-de-interes/entidades/067.jpg"><img src="../../../../puntos-de-interes/entidades/067.jpg" alt="Mapa de entidades religiosas no católicas en el territorio de la parroquia Virgen del Carmen"></a>
-<figcaption>El punto rojo marca la ubicación de la parroquia.</figcaption></figure>
+<figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-entidades" role="application" aria-label="Mapa de entidades religiosas no católicas en el territorio de la parroquia Virgen del Carmen"></div>
+<figcaption>El punto rojo marca la ubicación de la parroquia y los puntos naranjas, la de cada entidad religiosa.</figcaption></figure>
 <p>4 entidades religiosas no católicas en el territorio de la parroquia.</p>
 <h4>Evangélicos (3)</h4>
 <ul class="puntos-lista">
@@ -36,8 +37,8 @@
 </section>
 <section class="puntos" id="centros">
 <h3>Centros educativos</h3>
-<figure class="puntos-mapa"><a href="../../../../puntos-de-interes/centros/067.jpg"><img src="../../../../puntos-de-interes/centros/067.jpg" alt="Mapa de centros educativos en el territorio de la parroquia Virgen del Carmen"></a>
-<figcaption>El punto rojo marca la ubicación de la parroquia.</figcaption></figure>
+<figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-centros" role="application" aria-label="Mapa de centros educativos en el territorio de la parroquia Virgen del Carmen"></div>
+<figcaption>El punto rojo marca la ubicación de la parroquia y los puntos azules, la de cada centro educativo.</figcaption></figure>
 <p>15 centros educativos en el territorio de la parroquia (público: 12, privado concertado: 2, privado: 1).</p>
 <div class="tabla"><table class="desarrollos">
 <thead><tr><th>Centro</th><th>Tipo</th><th>Titularidad</th><th>Domicilio</th><th>Web</th></tr></thead>
@@ -60,10 +61,16 @@
 </tbody></table></div>
 <p class="nota">Fuente: registro de centros educativos de la Comunidad de Madrid. Solo se recogen los centros en situación de alta.</p>
 </section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="territorio.js"></script>
+<script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["entidades"] = {"color":"#e66c00","parroquia":"#a50f15","puntos":[{"n":"Comunidad de la Paz","lat":40.317891,"lng":-3.85258},{"n":"Comunidad Islámica Assalam de Móstoles (Madrid)","lat":40.315848,"lng":-3.867131},{"n":"Iglesia Cristiana Evangélica Barro en sus Manos","lat":40.319843,"lng":-3.857854},{"n":"Iglesia Evangélica Filadelfia","lat":40.317322,"lng":-3.856102}]};</script>
+<script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["centros"] = {"color":"#0b3d91","parroquia":"#a50f15","puntos":[{"n":"VILLA DE MOSTOLES","lat":40.313381,"lng":-3.857386},{"n":"JUAN PEREZ VILLAAMIL","lat":40.31623,"lng":-3.854656},{"n":"NUESTRA SEÑORA DEL CARMEN","lat":40.31803,"lng":-3.858504},{"n":"AGUSTINA DE ARAGON","lat":40.311655,"lng":-3.855564},{"n":"MANUELA MALASAÑA","lat":40.312836,"lng":-3.865123},{"n":"VICENTE ALEIXANDRE","lat":40.316714,"lng":-3.857322},{"n":"CIUDAD DE ROMA","lat":40.315296,"lng":-3.867461},{"n":"PRINCIPE DE ASTURIAS","lat":40.314499,"lng":-3.858412},{"n":"JULIAN BESTEIRO","lat":40.311096,"lng":-3.865324},{"n":"JOAN MIRO","lat":40.316439,"lng":-3.861674},{"n":"JOAN MIRO","lat":40.316358,"lng":-3.861708},{"n":"VILLAAMIL","lat":40.31623,"lng":-3.854656},{"n":"FABULAS Y LEYENDAS","lat":40.316839,"lng":-3.857489},{"n":"GM FOOTBALL ACADEMY","lat":40.313381,"lng":-3.857386},{"n":"EQUIPO GENERAL MOSTOLES","lat":40.315284,"lng":-3.861894}]};</script>
+<script src="../../../../../assets/mapa-puntos.js?v=dc5b86f2"></script>
 <script>
 (function () {
   var s = document.getElementById('tipo-puntos'), b = document.querySelectorAll('section.puntos');
-  function ver() { for (var i = 0; i < b.length; i++) b[i].hidden = b[i].id !== s.value; }
+  function ver() { for (var i = 0; i < b.length; i++) b[i].hidden = b[i].id !== s.value;
+    if (window.mapaPuntos) window.mapaPuntos(s.value); }
   var h = location.hash.slice(1);
   for (var i = 0; i < s.options.length; i++) if (s.options[i].value === h) s.value = h;
   s.addEventListener('change', function () { ver(); history.replaceState(null, '', '#' + s.value); });

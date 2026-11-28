@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Puntos de interés · Natividad de Nuestra Señora · San Martín de la Vega · Geoestadística de la Diócesis de Getafe</title>
 <meta name="description" content="Entidades religiosas no católicas y centros educativos en el territorio de la parroquia Natividad de Nuestra Señora (San Martín de la Vega)">
-<link rel="stylesheet" href="../../../../../assets/estilo.css?v=356bf9c7">
+<link rel="stylesheet" href="../../../../../assets/estilo.css?v=acb505ae">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 </head>
 <body>
 <header><div class="ancho"><a href="../../../../../index.html"><h1>Geoestadística de la Diócesis de Getafe</h1></a><p class="sub">Arciprestazgos y parroquias de la Diócesis de Getafe</p></div></header>
@@ -19,8 +20,8 @@
 <select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option></select></div>
 <section class="puntos" id="entidades">
 <h3>Entidades religiosas no católicas</h3>
-<figure class="puntos-mapa"><a href="../../../../puntos-de-interes/entidades/081.jpg"><img src="../../../../puntos-de-interes/entidades/081.jpg" alt="Mapa de entidades religiosas no católicas en el territorio de la parroquia Natividad de Nuestra Señora"></a>
-<figcaption>El punto rojo marca la ubicación de la parroquia.</figcaption></figure>
+<figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-entidades" role="application" aria-label="Mapa de entidades religiosas no católicas en el territorio de la parroquia Natividad de Nuestra Señora"></div>
+<figcaption>El punto rojo marca la ubicación de la parroquia y los puntos naranjas, la de cada entidad religiosa.</figcaption></figure>
 <p>7 entidades religiosas no católicas en el territorio de la parroquia.</p>
 <h4>Evangélicos (3)</h4>
 <ul class="puntos-lista">
@@ -45,8 +46,8 @@
 </section>
 <section class="puntos" id="centros">
 <h3>Centros educativos</h3>
-<figure class="puntos-mapa"><a href="../../../../puntos-de-interes/centros/081.jpg"><img src="../../../../puntos-de-interes/centros/081.jpg" alt="Mapa de centros educativos en el territorio de la parroquia Natividad de Nuestra Señora"></a>
-<figcaption>El punto rojo marca la ubicación de la parroquia.</figcaption></figure>
+<figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-centros" role="application" aria-label="Mapa de centros educativos en el territorio de la parroquia Natividad de Nuestra Señora"></div>
+<figcaption>El punto rojo marca la ubicación de la parroquia y los puntos azules, la de cada centro educativo.</figcaption></figure>
 <p>15 centros educativos en el territorio de la parroquia (público: 11, privado: 3, privado concertado: 1).</p>
 <div class="tabla"><table class="desarrollos">
 <thead><tr><th>Centro</th><th>Tipo</th><th>Titularidad</th><th>Domicilio</th><th>Web</th></tr></thead>
@@ -69,10 +70,16 @@
 </tbody></table></div>
 <p class="nota">Fuente: registro de centros educativos de la Comunidad de Madrid. Solo se recogen los centros en situación de alta.</p>
 </section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="territorio.js"></script>
+<script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["entidades"] = {"color":"#e66c00","parroquia":"#a50f15","puntos":[{"n":"Comunidad Cristiana Ágape Madrid","lat":40.207499,"lng":-3.572567},{"n":"Comunidad musulman El Kheir de San Martín de la Vega (Madrid)","lat":40.205384,"lng":-3.581956},{"n":"Comunidad Musulmana Okba de San Martín de la Vega","lat":40.207769,"lng":-3.575342},{"n":"Iglesia Cuerpo de Cristo","lat":40.209733,"lng":-3.570972},{"n":"Iglesia del Evangelio Cuadrangular","lat":40.211772,"lng":-3.574184},{"n":"Iglesia Gnóstica (Madrid - San Martín de la Vega)","lat":40.23557,"lng":-3.531657},{"n":"Parroquia Ortodoxa Rumana Santa Eulalia de Mérida","lat":40.206194,"lng":-3.570998}]};</script>
+<script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["centros"] = {"color":"#0b3d91","parroquia":"#a50f15","puntos":[{"n":"GENERAL IZQUIERDO","lat":40.276706,"lng":-3.590676},{"n":"SAN MARCOS","lat":40.213346,"lng":-3.568585},{"n":"LOS CERROS CHICOS","lat":40.217469,"lng":-3.587435},{"n":"SAN MARTIN DE LA VEGA","lat":40.21122,"lng":-3.574055},{"n":"ANSELMO LORENZO","lat":40.214914,"lng":-3.566636},{"n":"JORGE GUILLEN","lat":40.211578,"lng":-3.581732},{"n":"SAN MARTIN DE LA VEGA","lat":40.21122,"lng":-3.574055},{"n":"FANTASIA","lat":40.206349,"lng":-3.577128},{"n":"LOS PICAPIEDRA","lat":40.207629,"lng":-3.578772},{"n":"LA CIGÜEÑA","lat":40.208106,"lng":-3.577002},{"n":"CLARA CAMPOAMOR","lat":40.205357,"lng":-3.582654},{"n":"ESTE-2, SAN MARTIN DE LA VEGA","lat":40.207629,"lng":-3.578772},{"n":"LA CASITA ENCANTADA","lat":40.208267,"lng":-3.579095},{"n":"COLEGIO VEGASUR","lat":40.21188,"lng":-3.582533},{"n":"BAMBI","lat":40.213797,"lng":-3.573889}]};</script>
+<script src="../../../../../assets/mapa-puntos.js?v=dc5b86f2"></script>
 <script>
 (function () {
   var s = document.getElementById('tipo-puntos'), b = document.querySelectorAll('section.puntos');
-  function ver() { for (var i = 0; i < b.length; i++) b[i].hidden = b[i].id !== s.value; }
+  function ver() { for (var i = 0; i < b.length; i++) b[i].hidden = b[i].id !== s.value;
+    if (window.mapaPuntos) window.mapaPuntos(s.value); }
   var h = location.hash.slice(1);
   for (var i = 0; i < s.options.length; i++) if (s.options[i].value === h) s.value = h;
   s.addEventListener('change', function () { ver(); history.replaceState(null, '', '#' + s.value); });

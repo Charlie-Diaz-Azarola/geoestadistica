@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Puntos de interés · Nuestra Señora del Pilar · Valdemoro · Geoestadística de la Diócesis de Getafe</title>
 <meta name="description" content="Entidades religiosas no católicas y centros educativos en el territorio de la parroquia Nuestra Señora del Pilar (Valdemoro)">
-<link rel="stylesheet" href="../../../../../assets/estilo.css?v=356bf9c7">
+<link rel="stylesheet" href="../../../../../assets/estilo.css?v=acb505ae">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 </head>
 <body>
 <header><div class="ancho"><a href="../../../../../index.html"><h1>Geoestadística de la Diócesis de Getafe</h1></a><p class="sub">Arciprestazgos y parroquias de la Diócesis de Getafe</p></div></header>
@@ -23,8 +24,8 @@
 </section>
 <section class="puntos" id="centros">
 <h3>Centros educativos</h3>
-<figure class="puntos-mapa"><a href="../../../../puntos-de-interes/centros/108.jpg"><img src="../../../../puntos-de-interes/centros/108.jpg" alt="Mapa de centros educativos en el territorio de la parroquia Nuestra Señora del Pilar"></a>
-<figcaption>El punto rojo marca la ubicación de la parroquia.</figcaption></figure>
+<figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-centros" role="application" aria-label="Mapa de centros educativos en el territorio de la parroquia Nuestra Señora del Pilar"></div>
+<figcaption>El punto rojo marca la ubicación de la parroquia y los puntos azules, la de cada centro educativo.</figcaption></figure>
 <p>10 centros educativos en el territorio de la parroquia (privado: 5, público: 4, privado concertado: 1).</p>
 <div class="tabla"><table class="desarrollos">
 <thead><tr><th>Centro</th><th>Tipo</th><th>Titularidad</th><th>Domicilio</th><th>Web</th></tr></thead>
@@ -42,10 +43,15 @@
 </tbody></table></div>
 <p class="nota">Fuente: registro de centros educativos de la Comunidad de Madrid. Solo se recogen los centros en situación de alta.</p>
 </section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="territorio.js"></script>
+<script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["centros"] = {"color":"#0b3d91","parroquia":"#a50f15","puntos":[{"n":"MARQUES DE VALLEJO","lat":40.178852,"lng":-3.675324},{"n":"LAGOMAR","lat":40.177574,"lng":-3.684367},{"n":"COLEGIO DE NUESTRA SEÑORA","lat":40.183495,"lng":-3.674783},{"n":"MAESTRO MATIAS BRAVO","lat":40.178563,"lng":-3.689205},{"n":"DOS HERMANAS","lat":40.178409,"lng":-3.684833},{"n":"MAESTRO ROMAN BAILLO","lat":40.179499,"lng":-3.690987},{"n":"EL ROBLE","lat":40.184373,"lng":-3.672618},{"n":"PEQUEÑAJOS","lat":40.174574,"lng":-3.688823},{"n":"MI BICHITO","lat":40.178809,"lng":-3.670332},{"n":"EQUIPO GENERAL VALDEMORO","lat":40.183508,"lng":-3.681854}]};</script>
+<script src="../../../../../assets/mapa-puntos.js?v=dc5b86f2"></script>
 <script>
 (function () {
   var s = document.getElementById('tipo-puntos'), b = document.querySelectorAll('section.puntos');
-  function ver() { for (var i = 0; i < b.length; i++) b[i].hidden = b[i].id !== s.value; }
+  function ver() { for (var i = 0; i < b.length; i++) b[i].hidden = b[i].id !== s.value;
+    if (window.mapaPuntos) window.mapaPuntos(s.value); }
   var h = location.hash.slice(1);
   for (var i = 0; i < s.options.length; i++) if (s.options[i].value === h) s.value = h;
   s.addEventListener('change', function () { ver(); history.replaceState(null, '', '#' + s.value); });

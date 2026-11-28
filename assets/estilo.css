@@ -96,7 +96,8 @@ p.volver { display: flex; flex-wrap: wrap; gap: 8px; }
 .puntos-selector select:focus { outline: 2px solid var(--acento); outline-offset: 1px; }
 section.puntos > h3 { margin-top: 0; }
 .puntos-mapa { margin: 0 0 18px; }
-.puntos-mapa img { display: block; width: 100%; max-width: 760px; height: auto; border: 1px solid var(--linea); border-radius: 6px; }
+.puntos-mapa .mapa-puntos { height: 520px; max-width: 760px; border: 1px solid var(--linea); border-radius: 6px; }
+@media (max-width: 600px) { .puntos-mapa .mapa-puntos { height: 400px; } }
 .puntos-mapa figcaption { margin-top: 6px; font-size: .8rem; line-height: 1.35; color: var(--suave); max-width: 760px; }
 section.puntos h4 { margin: 18px 0 4px; font-size: 1.05rem; color: var(--acento); }
 ul.puntos-lista { margin: 4px 0 12px; padding-left: 20px; }

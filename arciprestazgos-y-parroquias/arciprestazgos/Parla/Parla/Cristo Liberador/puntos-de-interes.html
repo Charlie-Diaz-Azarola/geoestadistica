@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Puntos de interés · Cristo Liberador · Parla · Geoestadística de la Diócesis de Getafe</title>
 <meta name="description" content="Entidades religiosas no católicas y centros educativos en el territorio de la parroquia Cristo Liberador (Parla)">
-<link rel="stylesheet" href="../../../../../assets/estilo.css?v=356bf9c7">
+<link rel="stylesheet" href="../../../../../assets/estilo.css?v=acb505ae">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 </head>
 <body>
 <header><div class="ancho"><a href="../../../../../index.html"><h1>Geoestadística de la Diócesis de Getafe</h1></a><p class="sub">Arciprestazgos y parroquias de la Diócesis de Getafe</p></div></header>
@@ -19,8 +20,8 @@
 <select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option></select></div>
 <section class="puntos" id="entidades">
 <h3>Entidades religiosas no católicas</h3>
-<figure class="puntos-mapa"><a href="../../../../puntos-de-interes/entidades/071.jpg"><img src="../../../../puntos-de-interes/entidades/071.jpg" alt="Mapa de entidades religiosas no católicas en el territorio de la parroquia Cristo Liberador"></a>
-<figcaption>El punto rojo marca la ubicación de la parroquia.</figcaption></figure>
+<figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-entidades" role="application" aria-label="Mapa de entidades religiosas no católicas en el territorio de la parroquia Cristo Liberador"></div>
+<figcaption>El punto rojo marca la ubicación de la parroquia y los puntos naranjas, la de cada entidad religiosa.</figcaption></figure>
 <p>3 entidades religiosas no católicas en el territorio de la parroquia.</p>
 <h4>Evangélicos (2)</h4>
 <ul class="puntos-lista">
@@ -35,8 +36,8 @@
 </section>
 <section class="puntos" id="centros">
 <h3>Centros educativos</h3>
-<figure class="puntos-mapa"><a href="../../../../puntos-de-interes/centros/071.jpg"><img src="../../../../puntos-de-interes/centros/071.jpg" alt="Mapa de centros educativos en el territorio de la parroquia Cristo Liberador"></a>
-<figcaption>El punto rojo marca la ubicación de la parroquia.</figcaption></figure>
+<figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-centros" role="application" aria-label="Mapa de centros educativos en el territorio de la parroquia Cristo Liberador"></div>
+<figcaption>El punto rojo marca la ubicación de la parroquia y los puntos azules, la de cada centro educativo.</figcaption></figure>
 <p>11 centros educativos en el territorio de la parroquia (público: 9, privado: 2).</p>
 <div class="tabla"><table class="desarrollos">
 <thead><tr><th>Centro</th><th>Tipo</th><th>Titularidad</th><th>Domicilio</th><th>Web</th></tr></thead>
@@ -55,10 +56,16 @@
 </tbody></table></div>
 <p class="nota">Fuente: registro de centros educativos de la Comunidad de Madrid. Solo se recogen los centros en situación de alta.</p>
 </section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="territorio.js"></script>
+<script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["entidades"] = {"color":"#e66c00","parroquia":"#a50f15","puntos":[{"n":"Iglesia Bautista de Parla (Iglesia Bíblica Bautista de Parla)","lat":40.233551,"lng":-3.767464},{"n":"Iglesia de la Biblia","lat":40.231707,"lng":-3.770621},{"n":"La Iglesia de Jesucristo de los Santos de los Últimos Días","lat":40.236592,"lng":-3.76698}]};</script>
+<script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["centros"] = {"color":"#0b3d91","parroquia":"#a50f15","puntos":[{"n":"CIUDAD DE MERIDA","lat":40.231206,"lng":-3.770481},{"n":"CIUDAD DE PARLA","lat":40.22985,"lng":-3.769807},{"n":"HUMANEJOS","lat":40.228667,"lng":-3.768971},{"n":"MARIA MOLINER","lat":40.231551,"lng":-3.763267},{"n":"ROSA LUXEMBURGO","lat":40.234978,"lng":-3.766868},{"n":"MIGUEL DELIBES","lat":40.234181,"lng":-3.762039},{"n":"LOS ABETOS","lat":40.23384,"lng":-3.764551},{"n":"EL OLIVO","lat":40.236481,"lng":-3.761571},{"n":"LAS AMERICAS","lat":40.235775,"lng":-3.762198},{"n":"CASA NIDO PIES INQUIETOS","lat":40.232394,"lng":-3.762572},{"n":"JOBIIE FP","lat":40.234992,"lng":-3.763377}]};</script>
+<script src="../../../../../assets/mapa-puntos.js?v=dc5b86f2"></script>
 <script>
 (function () {
   var s = document.getElementById('tipo-puntos'), b = document.querySelectorAll('section.puntos');
-  function ver() { for (var i = 0; i < b.length; i++) b[i].hidden = b[i].id !== s.value; }
+  function ver() { for (var i = 0; i < b.length; i++) b[i].hidden = b[i].id !== s.value;
+    if (window.mapaPuntos) window.mapaPuntos(s.value); }
   var h = location.hash.slice(1);
   for (var i = 0; i < s.options.length; i++) if (s.options[i].value === h) s.value = h;
   s.addEventListener('change', function () { ver(); history.replaceState(null, '', '#' + s.value); });

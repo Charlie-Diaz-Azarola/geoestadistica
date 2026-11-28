@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Puntos de interés · San Salvador · Leganés · Geoestadística de la Diócesis de Getafe</title>
 <meta name="description" content="Entidades religiosas no católicas y centros educativos en el territorio de la parroquia San Salvador (Leganés)">
-<link rel="stylesheet" href="../../../../../assets/estilo.css?v=356bf9c7">
+<link rel="stylesheet" href="../../../../../assets/estilo.css?v=acb505ae">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 </head>
 <body>
 <header><div class="ancho"><a href="../../../../../index.html"><h1>Geoestadística de la Diócesis de Getafe</h1></a><p class="sub">Arciprestazgos y parroquias de la Diócesis de Getafe</p></div></header>
@@ -19,8 +20,8 @@
 <select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option></select></div>
 <section class="puntos" id="entidades">
 <h3>Entidades religiosas no católicas</h3>
-<figure class="puntos-mapa"><a href="../../../../puntos-de-interes/entidades/050.jpg"><img src="../../../../puntos-de-interes/entidades/050.jpg" alt="Mapa de entidades religiosas no católicas en el territorio de la parroquia San Salvador"></a>
-<figcaption>El punto rojo marca la ubicación de la parroquia.</figcaption></figure>
+<figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-entidades" role="application" aria-label="Mapa de entidades religiosas no católicas en el territorio de la parroquia San Salvador"></div>
+<figcaption>El punto rojo marca la ubicación de la parroquia y los puntos naranjas, la de cada entidad religiosa.</figcaption></figure>
 <p>5 entidades religiosas no católicas en el territorio de la parroquia.</p>
 <h4>Evangélicos (2)</h4>
 <ul class="puntos-lista">
@@ -43,8 +44,8 @@
 </section>
 <section class="puntos" id="centros">
 <h3>Centros educativos</h3>
-<figure class="puntos-mapa"><a href="../../../../puntos-de-interes/centros/050.jpg"><img src="../../../../puntos-de-interes/centros/050.jpg" alt="Mapa de centros educativos en el territorio de la parroquia San Salvador"></a>
-<figcaption>El punto rojo marca la ubicación de la parroquia.</figcaption></figure>
+<figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-centros" role="application" aria-label="Mapa de centros educativos en el territorio de la parroquia San Salvador"></div>
+<figcaption>El punto rojo marca la ubicación de la parroquia y los puntos azules, la de cada centro educativo.</figcaption></figure>
 <p>18 centros educativos en el territorio de la parroquia (público: 12, privado concertado: 3, privado: 3).</p>
 <div class="tabla"><table class="desarrollos">
 <thead><tr><th>Centro</th><th>Tipo</th><th>Titularidad</th><th>Domicilio</th><th>Web</th></tr></thead>
@@ -70,10 +71,16 @@
 </tbody></table></div>
 <p class="nota">Fuente: registro de centros educativos de la Comunidad de Madrid. Solo se recogen los centros en situación de alta.</p>
 </section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="territorio.js"></script>
+<script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["entidades"] = {"color":"#e66c00","parroquia":"#a50f15","puntos":[{"n":"Iglesia Evangélica Filadelfia","lat":40.326559,"lng":-3.759949},{"n":"Iglesia Evangélica la Gracia de Dios","lat":40.328173,"lng":-3.7636},{"n":"La Iglesia de Jesucristo de los Santos de los Últimos Días","lat":40.326183,"lng":-3.755337},{"n":"Parroquia Ortodoxa Rumana San Devoto Atanasie Atonitul de Leganés","lat":40.322772,"lng":-3.766354},{"n":"Salón del Reino de los Testigos Cristianos de Jehová","lat":40.326325,"lng":-3.75312}]};</script>
+<script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["centros"] = {"color":"#0b3d91","parroquia":"#a50f15","puntos":[{"n":"MARQUES DE LEGANES","lat":40.325144,"lng":-3.766675},{"n":"LA INMACULADA","lat":40.327548,"lng":-3.768185},{"n":"LICEO SAN PABLO","lat":40.327526,"lng":-3.760698},{"n":"JOSE DE CHURRIGUERA","lat":40.323183,"lng":-3.762156},{"n":"DIRECCION AREA TERRITORIAL MADRID-SUR","lat":40.327793,"lng":-3.750131},{"n":"CIUDADESCUELA MUCHACHOS","lat":40.32301,"lng":-3.763743},{"n":"CONCEPCION ARENAL","lat":40.322769,"lng":-3.764753},{"n":"CARMEN CONDE","lat":40.327154,"lng":-3.756892},{"n":"MIGUEL DELIBES","lat":40.326412,"lng":-3.754647},{"n":"PABLO NERUDA","lat":40.328958,"lng":-3.745482},{"n":"GABRIEL GARCIA MARQUEZ","lat":40.327712,"lng":-3.752814},{"n":"LOPE DE VEGA","lat":40.324379,"lng":-3.765218},{"n":"EL CUCO","lat":40.325991,"lng":-3.754195},{"n":"PEDRO DUQUE","lat":40.326789,"lng":-3.753451},{"n":"PRINCIPITO","lat":40.330348,"lng":-3.767063},{"n":"UCADEMY FP","lat":40.329794,"lng":-3.740088},{"n":"MEDAC LEGANÉS II","lat":40.327398,"lng":-3.741545},{"n":"EQUIPO GENERAL LEGANES","lat":40.327061,"lng":-3.746167}]};</script>
+<script src="../../../../../assets/mapa-puntos.js?v=dc5b86f2"></script>
 <script>
 (function () {
   var s = document.getElementById('tipo-puntos'), b = document.querySelectorAll('section.puntos');
-  function ver() { for (var i = 0; i < b.length; i++) b[i].hidden = b[i].id !== s.value; }
+  function ver() { for (var i = 0; i < b.length; i++) b[i].hidden = b[i].id !== s.value;
+    if (window.mapaPuntos) window.mapaPuntos(s.value); }
   var h = location.hash.slice(1);
   for (var i = 0; i < s.options.length; i++) if (s.options[i].value === h) s.value = h;
   s.addEventListener('change', function () { ver(); history.replaceState(null, '', '#' + s.value); });

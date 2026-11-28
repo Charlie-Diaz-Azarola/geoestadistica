@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Puntos de interés · Santa Sofía · Alcorcón · Geoestadística de la Diócesis de Getafe</title>
 <meta name="description" content="Entidades religiosas no católicas y centros educativos en el territorio de la parroquia Santa Sofía (Alcorcón)">
-<link rel="stylesheet" href="../../../../../assets/estilo.css?v=356bf9c7">
+<link rel="stylesheet" href="../../../../../assets/estilo.css?v=acb505ae">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 </head>
 <body>
 <header><div class="ancho"><a href="../../../../../index.html"><h1>Geoestadística de la Diócesis de Getafe</h1></a><p class="sub">Arciprestazgos y parroquias de la Diócesis de Getafe</p></div></header>
@@ -19,8 +20,8 @@
 <select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option></select></div>
 <section class="puntos" id="entidades">
 <h3>Entidades religiosas no católicas</h3>
-<figure class="puntos-mapa"><a href="../../../../puntos-de-interes/entidades/006.jpg"><img src="../../../../puntos-de-interes/entidades/006.jpg" alt="Mapa de entidades religiosas no católicas en el territorio de la parroquia Santa Sofía"></a>
-<figcaption>El punto rojo marca la ubicación de la parroquia.</figcaption></figure>
+<figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-entidades" role="application" aria-label="Mapa de entidades religiosas no católicas en el territorio de la parroquia Santa Sofía"></div>
+<figcaption>El punto rojo marca la ubicación de la parroquia y los puntos naranjas, la de cada entidad religiosa.</figcaption></figure>
 <p>4 entidades religiosas no católicas en el territorio de la parroquia.</p>
 <h4>Evangélicos (4)</h4>
 <ul class="puntos-lista">
@@ -33,8 +34,8 @@
 </section>
 <section class="puntos" id="centros">
 <h3>Centros educativos</h3>
-<figure class="puntos-mapa"><a href="../../../../puntos-de-interes/centros/006.jpg"><img src="../../../../puntos-de-interes/centros/006.jpg" alt="Mapa de centros educativos en el territorio de la parroquia Santa Sofía"></a>
-<figcaption>El punto rojo marca la ubicación de la parroquia.</figcaption></figure>
+<figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-centros" role="application" aria-label="Mapa de centros educativos en el territorio de la parroquia Santa Sofía"></div>
+<figcaption>El punto rojo marca la ubicación de la parroquia y los puntos azules, la de cada centro educativo.</figcaption></figure>
 <p>11 centros educativos en el territorio de la parroquia (público: 8, privado: 2, privado concertado: 1).</p>
 <div class="tabla"><table class="desarrollos">
 <thead><tr><th>Centro</th><th>Tipo</th><th>Titularidad</th><th>Domicilio</th><th>Web</th></tr></thead>
@@ -53,10 +54,16 @@
 </tbody></table></div>
 <p class="nota">Fuente: registro de centros educativos de la Comunidad de Madrid. Solo se recogen los centros en situación de alta.</p>
 </section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="territorio.js"></script>
+<script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["entidades"] = {"color":"#e66c00","parroquia":"#a50f15","puntos":[{"n":"Centro Cristiano Jesús Vive y Euroharvest Ministries (Iglesia Evangélica de Alcorcón)","lat":40.339678,"lng":-3.809116},{"n":"Iglesia Cristiana Evangélica de Hermanos en Alcorcón","lat":40.344439,"lng":-3.818997},{"n":"Iglesia Cristiana Presbiteriana","lat":40.341089,"lng":-3.815453},{"n":"Iglesia Reformada Presbiteriana","lat":40.341089,"lng":-3.815453}]};</script>
+<script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["centros"] = {"color":"#0b3d91","parroquia":"#a50f15","puntos":[{"n":"PARROCO D. VICTORIANO","lat":40.344475,"lng":-3.819572},{"n":"VICENTE ALEIXANDRE","lat":40.343296,"lng":-3.8207},{"n":"FEDERICO GARCIA LORCA","lat":40.339581,"lng":-3.819819},{"n":"ESCUELA MUNICIPAL RAMON MARIA DEL VALLE INCLAN","lat":40.339803,"lng":-3.820351},{"n":"ARCO IRIS","lat":40.344475,"lng":-3.819572},{"n":"SUR-12, ALCORCON","lat":40.344475,"lng":-3.819572},{"n":"SUEÑOS","lat":40.34307,"lng":-3.822039},{"n":"JORGE GUILLEN","lat":40.339673,"lng":-3.819526},{"n":"LIDER SYSTEM FP ALCORCON II","lat":40.338803,"lng":-3.806258},{"n":"CENTRO DE FORMACION EN PROFESIONES BIOSANITARIAS HM HOSPITALES","lat":40.339956,"lng":-3.813995},{"n":"MEDAC ALCORCON","lat":40.339633,"lng":-3.811178}]};</script>
+<script src="../../../../../assets/mapa-puntos.js?v=dc5b86f2"></script>
 <script>
 (function () {
   var s = document.getElementById('tipo-puntos'), b = document.querySelectorAll('section.puntos');
-  function ver() { for (var i = 0; i < b.length; i++) b[i].hidden = b[i].id !== s.value; }
+  function ver() { for (var i = 0; i < b.length; i++) b[i].hidden = b[i].id !== s.value;
+    if (window.mapaPuntos) window.mapaPuntos(s.value); }
   var h = location.hash.slice(1);
   for (var i = 0; i < s.options.length; i++) if (s.options[i].value === h) s.value = h;
   s.addEventListener('change', function () { ver(); history.replaceState(null, '', '#' + s.value); });
