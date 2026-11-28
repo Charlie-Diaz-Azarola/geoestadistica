@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Puntos de interés · San Pascual · Aranjuez · Geoestadística de la Diócesis de Getafe</title>
-<meta name="description" content="Entidades religiosas no católicas y centros educativos en el territorio de la parroquia San Pascual (Aranjuez)">
+<meta name="description" content="Entidades religiosas no católicas, centros educativos, hospitales y campus universitarios en el territorio de la parroquia San Pascual (Aranjuez)">
 <link rel="stylesheet" href="../../../../../assets/estilo.css?v=acb505ae">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 </head>
@@ -17,7 +17,7 @@
 <h2>Puntos de interés en el territorio parroquial</h2>
 <p>Parroquia San Pascual (Aranjuez) · Arciprestazgo de Aranjuez</p>
 <div class="puntos-selector"><label for="tipo-puntos">Tipo de puntos de interés</label>
-<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option></select></div>
+<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option><option value="hospitales">Hospitales</option><option value="campus">Campus universitarios</option></select></div>
 <section class="puntos" id="entidades">
 <h3>Entidades religiosas no católicas</h3>
 <figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-entidades" role="application" aria-label="Mapa de entidades religiosas no católicas en el territorio de la parroquia San Pascual"></div>
@@ -57,10 +57,28 @@
 </tbody></table></div>
 <p class="nota">Fuente: registro de centros educativos de la Comunidad de Madrid. Solo se recogen los centros en situación de alta.</p>
 </section>
+<section class="puntos" id="hospitales">
+<h3>Hospitales</h3>
+<p class="vacio">No hay ningún hospital en el territorio de esta parroquia.</p>
+</section>
+<section class="puntos" id="campus">
+<h3>Campus universitarios</h3>
+<figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-campus" role="application" aria-label="Mapa de campus universitarios en el territorio de la parroquia San Pascual"></div>
+<figcaption>El punto rojo marca la ubicación de la parroquia y los puntos grises, la de cada campus o centro universitario.</figcaption></figure>
+<p>2 campus y centros universitarios en el territorio de la parroquia (aula universitaria (UNED): 1, campus universitario: 1).</p>
+<div class="tabla"><table class="desarrollos">
+<thead><tr><th>Campus o centro</th><th>Universidad</th><th>Tipo</th><th>Titularidad</th><th>Domicilio</th><th>Web</th></tr></thead>
+<tbody>
+<tr><td><strong>Aula de Aranjuez (Centro Cultural Isabel de Farnesio)</strong></td><td>Universidad Nacional de Educación a Distancia (Centro Asociado Madrid Sur)</td><td>Aula universitaria (UNED)</td><td>Pública</td><td>Calle del Capitán Angosto Gómez Castrillón, 39, 28300 Aranjuez</td><td><a href="https://www.uned.es/universidad/centros/madrid-sur/centro.html" target="_blank" rel="noopener">Página web</a></td></tr>
+<tr><td><strong>Campus URJC (Aranjuez)</strong></td><td>Universidad Rey Juan Carlos</td><td>Campus universitario</td><td>Pública</td><td>Calle Capitán Angosto Gómez Castrillón, 91, Aranjuez</td><td><a href="https://www.urjc.es" target="_blank" rel="noopener">Página web</a></td></tr>
+</tbody></table></div>
+<p class="nota">Fuente: capa «campus» de Nomecalles (Instituto de Estadística de la Comunidad de Madrid), que da también su situación en el mapa; aulas del Centro Asociado UNED Madrid Sur, según la web de la UNED, situadas con CartoCiudad (IGN) o con el registro de centros educativos de la Comunidad de Madrid; Centro Universitario de la Guardia Civil, según su web, situado con OpenStreetMap.</p>
+</section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script src="territorio.js"></script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["entidades"] = {"color":"#e66c00","parroquia":"#a50f15","puntos":[{"n":"Comunidad Islámica Salam de Aranjuez","lat":40.031691,"lng":-3.594987},{"n":"Comunidad Musulmana Mezquita Annour de Aranjuez (Madrid)","lat":40.027651,"lng":-3.600294},{"n":"Iglesia del Dios Verbo de Dios Aranjuez / Iglesia Verbo de Dios de Aranjuez","lat":40.027172,"lng":-3.600504},{"n":"Iglesia Jesus Vive Asambleas de Dios de Aranjuez","lat":40.029181,"lng":-3.59806},{"n":"La Iglesia de Jesucristo de los Santos de los Últimos Días","lat":40.031185,"lng":-3.592987}]};</script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["centros"] = {"color":"#0b3d91","parroquia":"#a50f15","puntos":[{"n":"ARCO IRIS MIRADOR","lat":40.025788,"lng":-3.596769},{"n":"EQUIPO ATENCION TEMPRANA ARANJUEZ","lat":40.030071,"lng":-3.601377},{"n":"INNOVALAND","lat":40.031355,"lng":-3.595258},{"n":"JOAQUIN RODRIGO","lat":40.032646,"lng":-3.601587},{"n":"SAN JOSE DE CALASANZ","lat":40.027576,"lng":-3.59771},{"n":"SAN PASCUAL","lat":40.029301,"lng":-3.600421}]};</script>
+<script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["campus"] = {"color":"#555555","parroquia":"#a50f15","puntos":[{"n":"Aula de Aranjuez (Centro Cultural Isabel de Farnesio)","lat":40.032675,"lng":-3.60177},{"n":"Campus URJC (Aranjuez)","lat":40.02977,"lng":-3.6018}]};</script>
 <script src="../../../../../assets/mapa-puntos.js?v=dc5b86f2"></script>
 <script>
 (function () {

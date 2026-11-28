@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Puntos de interés · Nuestra Señora de la Asunción · Navalcarnero · Geoestadística de la Diócesis de Getafe</title>
-<meta name="description" content="Entidades religiosas no católicas y centros educativos en el territorio de la parroquia Nuestra Señora de la Asunción (Navalcarnero)">
+<meta name="description" content="Entidades religiosas no católicas, centros educativos, hospitales y campus universitarios en el territorio de la parroquia Nuestra Señora de la Asunción (Navalcarnero)">
 <link rel="stylesheet" href="../../../../../assets/estilo.css?v=acb505ae">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 </head>
@@ -17,7 +17,7 @@
 <h2>Puntos de interés en el territorio parroquial</h2>
 <p>Parroquia Nuestra Señora de la Asunción (Navalcarnero) · Arciprestazgo de Navalcarnero</p>
 <div class="puntos-selector"><label for="tipo-puntos">Tipo de puntos de interés</label>
-<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option></select></div>
+<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option><option value="hospitales">Hospitales</option><option value="campus">Campus universitarios</option></select></div>
 <section class="puntos" id="entidades">
 <h3>Entidades religiosas no católicas</h3>
 <figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-entidades" role="application" aria-label="Mapa de entidades religiosas no católicas en el territorio de la parroquia Nuestra Señora de la Asunción"></div>
@@ -82,10 +82,28 @@
 </tbody></table></div>
 <p class="nota">Fuente: registro de centros educativos de la Comunidad de Madrid. Solo se recogen los centros en situación de alta.</p>
 </section>
+<section class="puntos" id="hospitales">
+<h3>Hospitales</h3>
+<figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-hospitales" role="application" aria-label="Mapa de hospitales en el territorio de la parroquia Nuestra Señora de la Asunción"></div>
+<figcaption>El punto rojo marca la ubicación de la parroquia y los puntos verdes, la de cada hospital.</figcaption></figure>
+<p>1 hospital en el territorio de la parroquia.</p>
+<div class="tabla"><table class="desarrollos">
+<thead><tr><th>Hospital</th><th>Tipo</th><th>Dependencia</th><th>Camas</th><th>Domicilio</th></tr></thead>
+<tbody>
+<tr><td><strong>Hospital Casaverde de Madrid</strong>*</td><td></td><td></td><td class="num"></td><td>Calle Don Josés María López Malla, Navalcarnero</td></tr>
+</tbody></table></div>
+<p class="nota">* Hospital Casaverde de Madrid figura en Nomecalles (Catálogo de Hospitales de la Comunidad de Madrid), pero no en el Catálogo Nacional de Hospitales 2025, por lo que no se indican su tipo, dependencia ni camas.</p>
+<p class="nota">Fuente: Catálogo Nacional de Hospitales 2025, del Ministerio de Sanidad (datos a 31 de diciembre de 2024). Situación en el mapa: Nomecalles (Instituto de Estadística de la Comunidad de Madrid), capa «hospital».</p>
+</section>
+<section class="puntos" id="campus">
+<h3>Campus universitarios</h3>
+<p class="vacio">No hay ningún campus ni centro universitario en el territorio de esta parroquia.</p>
+</section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script src="territorio.js"></script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["entidades"] = {"color":"#e66c00","parroquia":"#a50f15","puntos":[{"n":"Comunidad Islámica de Navalcarnero, Mezquita Mohsimin","lat":40.29356,"lng":-4.007233},{"n":"Diócesis de San Agustín de Canterbury","lat":40.287982,"lng":-4.005376},{"n":"Iglesia Española Reformada Episcopal (Iglesia de San Miguel)","lat":40.289175,"lng":-4.011177},{"n":"Iglesia Evangélica Buenas Noticias de Navalcarnero","lat":40.285884,"lng":-4.012126},{"n":"Iglesia Evangélica Filadelfia","lat":40.291591,"lng":-4.01163},{"n":"Iglesia Luterana de la Buena Fe","lat":40.290416,"lng":-4.010241},{"n":"La Peña de Horeb","lat":40.287767,"lng":-4.006948},{"n":"Parroquia Ortodoxa Rumana Santo Jerarca Luca Arzobispo de Crimea","lat":40.286319,"lng":-4.014943}]};</script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["centros"] = {"color":"#0b3d91","parroquia":"#a50f15","puntos":[{"n":"ALBORADA","lat":40.291348,"lng":-3.960075},{"n":"BARCO DE PAPEL","lat":40.281205,"lng":-4.014831},{"n":"CAMPANILLA / GLORIA FUERTES / SUR-13 NAVALCARNERO","lat":40.287372,"lng":-4.013311},{"n":"CARLOS RUIZ","lat":40.287695,"lng":-4.010387},{"n":"CARMEN MARTIN GAITE","lat":40.287511,"lng":-4.020066},{"n":"COLEGIO SEI CONCEPCIÓN","lat":40.302706,"lng":-4.005951},{"n":"EL PATIO","lat":40.287333,"lng":-4.012605},{"n":"EQUIPO ATENCION TEMPRANA NAVALCARNERO / EQUIPO GENERAL NAVALCARNERO","lat":40.289598,"lng":-4.017297},{"n":"FELIPE IV","lat":40.291777,"lng":-4.017471},{"n":"JOSE JALON","lat":40.28323,"lng":-4.018202},{"n":"KINDER SCHOOL","lat":40.299939,"lng":-3.977752},{"n":"LITTLE RAINBOWS","lat":40.299265,"lng":-3.979661},{"n":"MARIA MARTIN","lat":40.293666,"lng":-3.996098},{"n":"NAVALCARNERO","lat":40.290074,"lng":-4.01341},{"n":"PITUFOS","lat":40.287242,"lng":-4.011674},{"n":"PROFESOR ANGEL YSERN","lat":40.293161,"lng":-4.01068},{"n":"SAN LUIS GONZAGA","lat":40.285631,"lng":-4.005274},{"n":"SUEÑOS","lat":40.2841,"lng":-4.013462},{"n":"TREBOLE","lat":40.289082,"lng":-4.020713},{"n":"VILLA DE NAVALCARNERO","lat":40.285243,"lng":-4.007456}]};</script>
+<script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["hospitales"] = {"color":"#1b7a3a","parroquia":"#a50f15","puntos":[{"n":"Hospital Casaverde de Madrid","lat":40.28639,"lng":-4.006003}]};</script>
 <script src="../../../../../assets/mapa-puntos.js?v=dc5b86f2"></script>
 <script>
 (function () {

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Puntos de interés · San Cristóbal · Boadilla del Monte · Geoestadística de la Diócesis de Getafe</title>
-<meta name="description" content="Entidades religiosas no católicas y centros educativos en el territorio de la parroquia San Cristóbal (Boadilla del Monte)">
+<meta name="description" content="Entidades religiosas no católicas, centros educativos, hospitales y campus universitarios en el territorio de la parroquia San Cristóbal (Boadilla del Monte)">
 <link rel="stylesheet" href="../../../../../assets/estilo.css?v=acb505ae">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 </head>
@@ -17,7 +17,7 @@
 <h2>Puntos de interés en el territorio parroquial</h2>
 <p>Parroquia San Cristóbal (Boadilla del Monte) · Arciprestazgo de Villaviciosa de Odón</p>
 <div class="puntos-selector"><label for="tipo-puntos">Tipo de puntos de interés</label>
-<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option></select></div>
+<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option><option value="hospitales">Hospitales</option><option value="campus">Campus universitarios</option></select></div>
 <section class="puntos" id="entidades">
 <h3>Entidades religiosas no católicas</h3>
 <figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-entidades" role="application" aria-label="Mapa de entidades religiosas no católicas en el territorio de la parroquia San Cristóbal"></div>
@@ -56,10 +56,27 @@
 </tbody></table></div>
 <p class="nota">Fuente: registro de centros educativos de la Comunidad de Madrid. Solo se recogen los centros en situación de alta.</p>
 </section>
+<section class="puntos" id="hospitales">
+<h3>Hospitales</h3>
+<figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-hospitales" role="application" aria-label="Mapa de hospitales en el territorio de la parroquia San Cristóbal"></div>
+<figcaption>El punto rojo marca la ubicación de la parroquia y los puntos verdes, la de cada hospital.</figcaption></figure>
+<p>1 hospital en el territorio de la parroquia (privada: 1).</p>
+<div class="tabla"><table class="desarrollos">
+<thead><tr><th>Hospital</th><th>Tipo</th><th>Dependencia</th><th>Camas</th><th>Domicilio</th></tr></thead>
+<tbody>
+<tr><td><strong>Hospital Universitario HM Monteprincipe</strong></td><td>Hospitales Generales</td><td>Privada</td><td class="num">170</td><td>Avenida De Monteprincipe 25, 28660 Boadilla del Monte</td></tr>
+</tbody></table></div>
+<p class="nota">Fuente: Catálogo Nacional de Hospitales 2025, del Ministerio de Sanidad (datos a 31 de diciembre de 2024). Situación en el mapa: Nomecalles (Instituto de Estadística de la Comunidad de Madrid), capa «hospital».</p>
+</section>
+<section class="puntos" id="campus">
+<h3>Campus universitarios</h3>
+<p class="vacio">No hay ningún campus ni centro universitario en el territorio de esta parroquia.</p>
+</section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script src="territorio.js"></script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["entidades"] = {"color":"#e66c00","parroquia":"#a50f15","puntos":[{"n":"Iglesia Evangélica Buenas Noticias de Madrid","lat":40.406751,"lng":-3.877203}]};</script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["centros"] = {"color":"#0b3d91","parroquia":"#a50f15","puntos":[{"n":"ACHALAY","lat":40.403381,"lng":-3.887305},{"n":"AULA HOSPITALARIA MONTEPRINCIPE","lat":40.414396,"lng":-3.844417},{"n":"CDM INFINIA ESCUELA DE NUEVAS TECNOLOGIAS","lat":40.392769,"lng":-3.845054},{"n":"CIUDAD FINANCIERA SCH","lat":40.393376,"lng":-3.855678},{"n":"COLEGIO HIGHLANDS LOS FRESNOS","lat":40.442532,"lng":-3.872125},{"n":"E.O.I. DE BOADILLA DEL MONTE","lat":40.409917,"lng":-3.884338},{"n":"FP MADRID BOADILLA","lat":40.404333,"lng":-3.885279},{"n":"LITTLE LIONS","lat":40.410346,"lng":-3.881279},{"n":"LOS PITUS","lat":40.401148,"lng":-3.885979},{"n":"LUIGI BOCCHERINI","lat":40.40284,"lng":-3.887274},{"n":"MIMO","lat":40.406032,"lng":-3.87638},{"n":"MONTESSORI VILLAGE BOADILLA","lat":40.410606,"lng":-3.886186},{"n":"PRINCIPE DON FELIPE","lat":40.407356,"lng":-3.878742},{"n":"PROFESOR MAXIMO TRUEBA","lat":40.406207,"lng":-3.881709},{"n":"ROMANILLOS","lat":40.404922,"lng":-3.881256},{"n":"TERESA BERGANZA","lat":40.402894,"lng":-3.886144}]};</script>
+<script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["hospitales"] = {"color":"#1b7a3a","parroquia":"#a50f15","puntos":[{"n":"Hospital Universitario HM Monteprincipe","lat":40.414496,"lng":-3.844289}]};</script>
 <script src="../../../../../assets/mapa-puntos.js?v=dc5b86f2"></script>
 <script>
 (function () {

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Puntos de interés · Corpus Christi · Leganés · Geoestadística de la Diócesis de Getafe</title>
-<meta name="description" content="Entidades religiosas no católicas y centros educativos en el territorio de la parroquia Corpus Christi (Leganés)">
+<meta name="description" content="Entidades religiosas no católicas, centros educativos, hospitales y campus universitarios en el territorio de la parroquia Corpus Christi (Leganés)">
 <link rel="stylesheet" href="../../../../../assets/estilo.css?v=acb505ae">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 </head>
@@ -17,7 +17,7 @@
 <h2>Puntos de interés en el territorio parroquial</h2>
 <p>Parroquia Corpus Christi (Leganés) · Arciprestazgo de Leganés</p>
 <div class="puntos-selector"><label for="tipo-puntos">Tipo de puntos de interés</label>
-<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option></select></div>
+<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option><option value="hospitales">Hospitales</option><option value="campus">Campus universitarios</option></select></div>
 <section class="puntos" id="entidades">
 <h3>Entidades religiosas no católicas</h3>
 <figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-entidades" role="application" aria-label="Mapa de entidades religiosas no católicas en el territorio de la parroquia Corpus Christi"></div>
@@ -35,6 +35,14 @@
 <section class="puntos" id="centros">
 <h3>Centros educativos</h3>
 <p class="vacio">No hay ningún centro educativo en el territorio de esta parroquia.</p>
+</section>
+<section class="puntos" id="hospitales">
+<h3>Hospitales</h3>
+<p class="vacio">No hay ningún hospital en el territorio de esta parroquia.</p>
+</section>
+<section class="puntos" id="campus">
+<h3>Campus universitarios</h3>
+<p class="vacio">No hay ningún campus ni centro universitario en el territorio de esta parroquia.</p>
 </section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script src="territorio.js"></script>

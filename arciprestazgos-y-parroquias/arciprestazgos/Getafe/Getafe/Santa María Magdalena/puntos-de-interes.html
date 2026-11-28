@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Puntos de interés · Santa María Magdalena · Getafe · Geoestadística de la Diócesis de Getafe</title>
-<meta name="description" content="Entidades religiosas no católicas y centros educativos en el territorio de la parroquia Santa María Magdalena (Getafe)">
+<meta name="description" content="Entidades religiosas no católicas, centros educativos, hospitales y campus universitarios en el territorio de la parroquia Santa María Magdalena (Getafe)">
 <link rel="stylesheet" href="../../../../../assets/estilo.css?v=acb505ae">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 </head>
@@ -17,7 +17,7 @@
 <h2>Puntos de interés en el territorio parroquial</h2>
 <p>Parroquia Santa María Magdalena (Getafe) · Arciprestazgo de Getafe</p>
 <div class="puntos-selector"><label for="tipo-puntos">Tipo de puntos de interés</label>
-<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option></select></div>
+<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option><option value="hospitales">Hospitales</option><option value="campus">Campus universitarios</option></select></div>
 <section class="puntos" id="entidades">
 <h3>Entidades religiosas no católicas</h3>
 <figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-entidades" role="application" aria-label="Mapa de entidades religiosas no católicas en el territorio de la parroquia Santa María Magdalena"></div>
@@ -74,10 +74,27 @@
 </tbody></table></div>
 <p class="nota">Fuente: registro de centros educativos de la Comunidad de Madrid. Solo se recogen los centros en situación de alta.</p>
 </section>
+<section class="puntos" id="hospitales">
+<h3>Hospitales</h3>
+<p class="vacio">No hay ningún hospital en el territorio de esta parroquia.</p>
+</section>
+<section class="puntos" id="campus">
+<h3>Campus universitarios</h3>
+<figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-campus" role="application" aria-label="Mapa de campus universitarios en el territorio de la parroquia Santa María Magdalena"></div>
+<figcaption>El punto rojo marca la ubicación de la parroquia y los puntos grises, la de cada campus o centro universitario.</figcaption></figure>
+<p>1 campus o centro universitario en el territorio de la parroquia (campus universitario: 1).</p>
+<div class="tabla"><table class="desarrollos">
+<thead><tr><th>Campus o centro</th><th>Universidad</th><th>Tipo</th><th>Titularidad</th><th>Domicilio</th><th>Web</th></tr></thead>
+<tbody>
+<tr><td><strong>Campus UPM (Tecnogetafe)</strong></td><td>Universidad Politécnica de Madrid</td><td>Campus universitario</td><td>Pública</td><td>Calle Eric Kandel, 1, Getafe</td><td><a href="https://www.upm.es" target="_blank" rel="noopener">Página web</a></td></tr>
+</tbody></table></div>
+<p class="nota">Fuente: capa «campus» de Nomecalles (Instituto de Estadística de la Comunidad de Madrid), que da también su situación en el mapa; aulas del Centro Asociado UNED Madrid Sur, según la web de la UNED, situadas con CartoCiudad (IGN) o con el registro de centros educativos de la Comunidad de Madrid; Centro Universitario de la Guardia Civil, según su web, situado con OpenStreetMap.</p>
+</section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script src="territorio.js"></script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["entidades"] = {"color":"#e66c00","parroquia":"#a50f15","puntos":[{"n":"Centro Islámico de Formación Religiosa","lat":40.304709,"lng":-3.729095},{"n":"Iglesia Cristiana Misionera la Mano de Dios","lat":40.317367,"lng":-3.688307},{"n":"Iglesia Evangélica Bautista El Buen Pastor","lat":40.30546,"lng":-3.732369},{"n":"Iglesia Evangélica Filadelfia","lat":40.315015,"lng":-3.691924},{"n":"Iglesia Pentecostal Unida en Europa","lat":40.309288,"lng":-3.696337},{"n":"Parroquia Ortodoxa de San Nicolás-Capilla de San Isidro","lat":40.296692,"lng":-3.736184}]};</script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["centros"] = {"color":"#0b3d91","parroquia":"#a50f15","puntos":[{"n":"ACUARELA / DOCTOR SEVERO OCHOA","lat":40.30931,"lng":-3.718199},{"n":"AIRBUS GETAFE","lat":40.294488,"lng":-3.709724},{"n":"ALARNES","lat":40.299999,"lng":-3.734809},{"n":"CASA DE LA CULTURA","lat":40.305834,"lng":-3.73233},{"n":"CASA DE LOS NIÑOS","lat":40.309261,"lng":-3.720258},{"n":"CASIOPEA","lat":40.298705,"lng":-3.735583},{"n":"DENENES","lat":40.304688,"lng":-3.731271},{"n":"E.O.I. DE GETAFE","lat":40.305703,"lng":-3.728928},{"n":"FERNANDO DE LOS RIOS","lat":40.299882,"lng":-3.731842},{"n":"FRANCISCO DE QUEVEDO","lat":40.300058,"lng":-3.731091},{"n":"GRAFTON","lat":40.304121,"lng":-3.704976},{"n":"HEIDI GARABATOS LOS MOLINOS","lat":40.317479,"lng":-3.705515},{"n":"JESUS NAZARENO","lat":40.30558,"lng":-3.728397},{"n":"LALINES","lat":40.316868,"lng":-3.705238},{"n":"LEON FELIPE","lat":40.299643,"lng":-3.732664},{"n":"LOS ANGELES","lat":40.274912,"lng":-3.7441},{"n":"MARIA","lat":40.303732,"lng":-3.728483},{"n":"MATEMATICO PUIG ADAM","lat":40.297507,"lng":-3.735641},{"n":"MI COLE-CEDEN","lat":40.302913,"lng":-3.734158},{"n":"MIGUEL DE CERVANTES","lat":40.315893,"lng":-3.706946},{"n":"NACER CENTRO","lat":40.303506,"lng":-3.727198},{"n":"SAGRADO CORAZON","lat":40.306004,"lng":-3.732615}]};</script>
+<script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["campus"] = {"color":"#555555","parroquia":"#a50f15","puntos":[{"n":"Campus UPM (Tecnogetafe)","lat":40.272436,"lng":-3.724399}]};</script>
 <script src="../../../../../assets/mapa-puntos.js?v=dc5b86f2"></script>
 <script>
 (function () {

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Puntos de interés · San Rafael Arnaiz y San Isidro · Aranjuez · Geoestadística de la Diócesis de Getafe</title>
-<meta name="description" content="Entidades religiosas no católicas y centros educativos en el territorio de la parroquia San Rafael Arnaiz y San Isidro (Aranjuez)">
+<meta name="description" content="Entidades religiosas no católicas, centros educativos, hospitales y campus universitarios en el territorio de la parroquia San Rafael Arnaiz y San Isidro (Aranjuez)">
 <link rel="stylesheet" href="../../../../../assets/estilo.css?v=acb505ae">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 </head>
@@ -17,7 +17,7 @@
 <h2>Puntos de interés en el territorio parroquial</h2>
 <p>Parroquia San Rafael Arnaiz y San Isidro (Aranjuez) · Arciprestazgo de Aranjuez</p>
 <div class="puntos-selector"><label for="tipo-puntos">Tipo de puntos de interés</label>
-<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option></select></div>
+<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option><option value="hospitales">Hospitales</option><option value="campus">Campus universitarios</option></select></div>
 <section class="puntos" id="entidades">
 <h3>Entidades religiosas no católicas</h3>
 <p class="vacio">No hay ninguna entidad religiosa no católica en el territorio de esta parroquia.</p>
@@ -37,9 +37,35 @@
 </tbody></table></div>
 <p class="nota">Fuente: registro de centros educativos de la Comunidad de Madrid. Solo se recogen los centros en situación de alta.</p>
 </section>
+<section class="puntos" id="hospitales">
+<h3>Hospitales</h3>
+<figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-hospitales" role="application" aria-label="Mapa de hospitales en el territorio de la parroquia San Rafael Arnaiz y San Isidro"></div>
+<figcaption>El punto rojo marca la ubicación de la parroquia y los puntos verdes, la de cada hospital.</figcaption></figure>
+<p>1 hospital en el territorio de la parroquia (pública: 1).</p>
+<div class="tabla"><table class="desarrollos">
+<thead><tr><th>Hospital</th><th>Tipo</th><th>Dependencia</th><th>Camas</th><th>Domicilio</th></tr></thead>
+<tbody>
+<tr><td><strong>Hospital Universitario del Tajo</strong></td><td>Hospitales Generales</td><td>Pública</td><td class="num">102</td><td>Avenida Amazonas Central S/N, 28300 Aranjuez</td></tr>
+</tbody></table></div>
+<p class="nota">Fuente: Catálogo Nacional de Hospitales 2025, del Ministerio de Sanidad (datos a 31 de diciembre de 2024). Situación en el mapa: Nomecalles (Instituto de Estadística de la Comunidad de Madrid), capa «hospital».</p>
+</section>
+<section class="puntos" id="campus">
+<h3>Campus universitarios</h3>
+<figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-campus" role="application" aria-label="Mapa de campus universitarios en el territorio de la parroquia San Rafael Arnaiz y San Isidro"></div>
+<figcaption>El punto rojo marca la ubicación de la parroquia y los puntos grises, la de cada campus o centro universitario.</figcaption></figure>
+<p>1 campus o centro universitario en el territorio de la parroquia (centro universitario adscrito: 1).</p>
+<div class="tabla"><table class="desarrollos">
+<thead><tr><th>Campus o centro</th><th>Universidad</th><th>Tipo</th><th>Titularidad</th><th>Domicilio</th><th>Web</th></tr></thead>
+<tbody>
+<tr><td><strong>Centro Universitario de la Guardia Civil</strong></td><td>Universidad Carlos III de Madrid (centro adscrito)</td><td>Centro universitario adscrito</td><td>Pública</td><td>Calle de la Princesa, 28300 Aranjuez</td><td><a href="https://www.cugc.es" target="_blank" rel="noopener">Página web</a></td></tr>
+</tbody></table></div>
+<p class="nota">Fuente: capa «campus» de Nomecalles (Instituto de Estadística de la Comunidad de Madrid), que da también su situación en el mapa; aulas del Centro Asociado UNED Madrid Sur, según la web de la UNED, situadas con CartoCiudad (IGN) o con el registro de centros educativos de la Comunidad de Madrid; Centro Universitario de la Guardia Civil, según su web, situado con OpenStreetMap.</p>
+</section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script src="territorio.js"></script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["centros"] = {"color":"#0b3d91","parroquia":"#a50f15","puntos":[{"n":"CENT.FOR.AMB.PROF.GRANJA ESC.LA CHIMENEA","lat":40.054521,"lng":-3.564132},{"n":"COLEGIO LITTERATOR","lat":40.061004,"lng":-3.607746},{"n":"MAESTRO RODRIGO","lat":40.065681,"lng":-3.597093},{"n":"VICTORIA KAMHI","lat":40.066164,"lng":-3.597883}]};</script>
+<script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["hospitales"] = {"color":"#1b7a3a","parroquia":"#a50f15","puntos":[{"n":"Hospital Universitario del Tajo","lat":40.056689,"lng":-3.611049}]};</script>
+<script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["campus"] = {"color":"#555555","parroquia":"#a50f15","puntos":[{"n":"Centro Universitario de la Guardia Civil","lat":40.05072,"lng":-3.60274}]};</script>
 <script src="../../../../../assets/mapa-puntos.js?v=dc5b86f2"></script>
 <script>
 (function () {

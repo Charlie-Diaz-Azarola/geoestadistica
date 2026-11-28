@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Puntos de interés · San Josemaría Escrivá de Balaguer · Alcorcón · Geoestadística de la Diócesis de Getafe</title>
-<meta name="description" content="Entidades religiosas no católicas y centros educativos en el territorio de la parroquia San Josemaría Escrivá de Balaguer (Alcorcón)">
+<meta name="description" content="Entidades religiosas no católicas, centros educativos, hospitales y campus universitarios en el territorio de la parroquia San Josemaría Escrivá de Balaguer (Alcorcón)">
 <link rel="stylesheet" href="../../../../../assets/estilo.css?v=acb505ae">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 </head>
@@ -17,7 +17,7 @@
 <h2>Puntos de interés en el territorio parroquial</h2>
 <p>Parroquia San Josemaría Escrivá de Balaguer (Alcorcón) · Arciprestazgo de Alcorcón</p>
 <div class="puntos-selector"><label for="tipo-puntos">Tipo de puntos de interés</label>
-<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option></select></div>
+<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option><option value="hospitales">Hospitales</option><option value="campus">Campus universitarios</option></select></div>
 <section class="puntos" id="entidades">
 <h3>Entidades religiosas no católicas</h3>
 <figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-entidades" role="application" aria-label="Mapa de entidades religiosas no católicas en el territorio de la parroquia San Josemaría Escrivá de Balaguer"></div>
@@ -58,10 +58,38 @@
 </tbody></table></div>
 <p class="nota">Fuente: registro de centros educativos de la Comunidad de Madrid. Solo se recogen los centros en situación de alta.</p>
 </section>
+<section class="puntos" id="hospitales">
+<h3>Hospitales</h3>
+<figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-hospitales" role="application" aria-label="Mapa de hospitales en el territorio de la parroquia San Josemaría Escrivá de Balaguer"></div>
+<figcaption>El punto rojo marca la ubicación de la parroquia y los puntos verdes, la de cada hospital.</figcaption></figure>
+<p>2 hospitales en el territorio de la parroquia (privada: 1, pública: 1).</p>
+<div class="tabla"><table class="desarrollos">
+<thead><tr><th>Hospital</th><th>Tipo</th><th>Dependencia</th><th>Camas</th><th>Domicilio</th></tr></thead>
+<tbody>
+<tr><td><strong>Hospital Quironsalud Sur</strong></td><td>Hospitales Generales</td><td>Privada</td><td class="num">81</td><td>Calle De Estambul 30, 28922 Alcorcón</td></tr>
+<tr><td><strong>Hospital Universitario Fundacion Alcorcón</strong></td><td>Hospitales Generales</td><td>Pública</td><td class="num">401</td><td>Calle Budapest 1, 28922 Alcorcón</td></tr>
+</tbody></table></div>
+<p class="nota">Fuente: Catálogo Nacional de Hospitales 2025, del Ministerio de Sanidad (datos a 31 de diciembre de 2024). Situación en el mapa: Nomecalles (Instituto de Estadística de la Comunidad de Madrid), capa «hospital».</p>
+</section>
+<section class="puntos" id="campus">
+<h3>Campus universitarios</h3>
+<figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-campus" role="application" aria-label="Mapa de campus universitarios en el territorio de la parroquia San Josemaría Escrivá de Balaguer"></div>
+<figcaption>El punto rojo marca la ubicación de la parroquia y los puntos grises, la de cada campus o centro universitario.</figcaption></figure>
+<p>2 campus y centros universitarios en el territorio de la parroquia (campus universitario: 2).</p>
+<div class="tabla"><table class="desarrollos">
+<thead><tr><th>Campus o centro</th><th>Universidad</th><th>Tipo</th><th>Titularidad</th><th>Domicilio</th><th>Web</th></tr></thead>
+<tbody>
+<tr><td><strong>Campus CEU (Montepríncipe)</strong></td><td>Universidad CEU San Pablo</td><td>Campus universitario</td><td>Privada (Iglesia)</td><td>Avda Montepríncipe, 4, Alcorcón</td><td><a href="https://www.uspceu.com" target="_blank" rel="noopener">Página web</a></td></tr>
+<tr><td><strong>Campus URJC (Alcorcón)</strong></td><td>Universidad Rey Juan Carlos</td><td>Campus universitario</td><td>Pública</td><td>Calle Estambul, 3, Alcorcón</td><td><a href="https://www.urjc.es" target="_blank" rel="noopener">Página web</a></td></tr>
+</tbody></table></div>
+<p class="nota">Fuente: capa «campus» de Nomecalles (Instituto de Estadística de la Comunidad de Madrid), que da también su situación en el mapa; aulas del Centro Asociado UNED Madrid Sur, según la web de la UNED, situadas con CartoCiudad (IGN) o con el registro de centros educativos de la Comunidad de Madrid; Centro Universitario de la Guardia Civil, según su web, situado con OpenStreetMap.</p>
+</section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script src="territorio.js"></script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["entidades"] = {"color":"#e66c00","parroquia":"#a50f15","puntos":[{"n":"Iglesia Cristiana Faro de Madrid","lat":40.393526,"lng":-3.832908},{"n":"Iglesia Pentecostal Unida en Europa - IPUE","lat":40.352831,"lng":-3.833768},{"n":"Ministerio Creciendo Juntos Con Cristo / Ministerio Internacional Esperanza de Vida","lat":40.351737,"lng":-3.830862}]};</script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["centros"] = {"color":"#0b3d91","parroquia":"#a50f15","puntos":[{"n":"ANDEL","lat":40.338082,"lng":-3.856345},{"n":"BRITISH CORNER NURSERY SCHOOL","lat":40.3442,"lng":-3.841528},{"n":"CAMPANILLA","lat":40.342846,"lng":-3.845643},{"n":"CDM ESCUELA DE FUTUROS PROFESIONALES","lat":40.345456,"lng":-3.849609},{"n":"CDM ESCUELA DE PROFESIONES DIGITALES","lat":40.345,"lng":-3.849214},{"n":"CENTRO DE ESTUDIOS SUPERIORES JUAN PABLO II","lat":40.352117,"lng":-3.831888},{"n":"CHAVES NOGALES","lat":40.345814,"lng":-3.83884},{"n":"FUENLLANA","lat":40.337519,"lng":-3.858221},{"n":"GUARDELANDIA","lat":40.347191,"lng":-3.841565},{"n":"INSTITUTO SUPERIOR DE FP XTART DE ALCORCÓN","lat":40.350546,"lng":-3.846046},{"n":"LUIS BUÑUEL","lat":40.350571,"lng":-3.83261},{"n":"MIGUEL DE CERVANTES","lat":40.351398,"lng":-3.83288},{"n":"RODARI","lat":40.350153,"lng":-3.834348},{"n":"TÁNDEM","lat":40.355185,"lng":-3.869138},{"n":"VILLALKOR","lat":40.354884,"lng":-3.870783}]};</script>
+<script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["hospitales"] = {"color":"#1b7a3a","parroquia":"#a50f15","puntos":[{"n":"Hospital Quironsalud Sur","lat":40.34293,"lng":-3.848847},{"n":"Hospital Universitario Fundacion Alcorcón","lat":40.349543,"lng":-3.836472}]};</script>
+<script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["campus"] = {"color":"#555555","parroquia":"#a50f15","puntos":[{"n":"Campus CEU (Montepríncipe)","lat":40.399756,"lng":-3.836317},{"n":"Campus URJC (Alcorcón)","lat":40.346886,"lng":-3.846014}]};</script>
 <script src="../../../../../assets/mapa-puntos.js?v=dc5b86f2"></script>
 <script>
 (function () {

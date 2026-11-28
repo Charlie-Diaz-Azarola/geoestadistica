@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Puntos de interés · Santiago Apóstol · Villa del Prado · Geoestadística de la Diócesis de Getafe</title>
-<meta name="description" content="Entidades religiosas no católicas y centros educativos en el territorio de la parroquia Santiago Apóstol (Villa del Prado)">
+<meta name="description" content="Entidades religiosas no católicas, centros educativos, hospitales y campus universitarios en el territorio de la parroquia Santiago Apóstol (Villa del Prado)">
 <link rel="stylesheet" href="../../../../../assets/estilo.css?v=acb505ae">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 </head>
@@ -17,7 +17,7 @@
 <h2>Puntos de interés en el territorio parroquial</h2>
 <p>Parroquia Santiago Apóstol (Villa del Prado) · Arciprestazgo de Navalcarnero</p>
 <div class="puntos-selector"><label for="tipo-puntos">Tipo de puntos de interés</label>
-<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option></select></div>
+<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option><option value="hospitales">Hospitales</option><option value="campus">Campus universitarios</option></select></div>
 <section class="puntos" id="entidades">
 <h3>Entidades religiosas no católicas</h3>
 <figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-entidades" role="application" aria-label="Mapa de entidades religiosas no católicas en el territorio de la parroquia Santiago Apóstol"></div>
@@ -48,10 +48,27 @@
 </tbody></table></div>
 <p class="nota">Fuente: registro de centros educativos de la Comunidad de Madrid. Solo se recogen los centros en situación de alta.</p>
 </section>
+<section class="puntos" id="hospitales">
+<h3>Hospitales</h3>
+<figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-hospitales" role="application" aria-label="Mapa de hospitales en el territorio de la parroquia Santiago Apóstol"></div>
+<figcaption>El punto rojo marca la ubicación de la parroquia y los puntos verdes, la de cada hospital.</figcaption></figure>
+<p>1 hospital en el territorio de la parroquia (pública: 1).</p>
+<div class="tabla"><table class="desarrollos">
+<thead><tr><th>Hospital</th><th>Tipo</th><th>Dependencia</th><th>Camas</th><th>Domicilio</th></tr></thead>
+<tbody>
+<tr><td><strong>Hospital Virgen de La Poveda</strong></td><td>Hospitales de media y larga estancia</td><td>Pública</td><td class="num">202</td><td>Carretera M-952 (Acceso Al Hospital) KM.5, 28630 Villa del Prado</td></tr>
+</tbody></table></div>
+<p class="nota">Fuente: Catálogo Nacional de Hospitales 2025, del Ministerio de Sanidad (datos a 31 de diciembre de 2024). Situación en el mapa: Nomecalles (Instituto de Estadística de la Comunidad de Madrid), capa «hospital».</p>
+</section>
+<section class="puntos" id="campus">
+<h3>Campus universitarios</h3>
+<p class="vacio">No hay ningún campus ni centro universitario en el territorio de esta parroquia.</p>
+</section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script src="territorio.js"></script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["entidades"] = {"color":"#e66c00","parroquia":"#a50f15","puntos":[{"n":"Casa de Oración Dunamis","lat":40.279933,"lng":-4.309744},{"n":"Comunidad Islámica de Villa de Prado, Mezquita El Houda","lat":40.279566,"lng":-4.301401}]};</script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["centros"] = {"color":"#0b3d91","parroquia":"#a50f15","puntos":[{"n":"LA LIEBRE Y LA TORTUGA","lat":40.273877,"lng":-4.303063},{"n":"MAESTRO JUAN MARIA LEONET","lat":40.272686,"lng":-4.303993},{"n":"NUESTRA SEÑORA DE LA POVEDA / VILLA DEL PRADO","lat":40.273071,"lng":-4.3034}]};</script>
+<script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["hospitales"] = {"color":"#1b7a3a","parroquia":"#a50f15","puntos":[{"n":"Hospital Virgen de La Poveda","lat":40.247435,"lng":-4.276384}]};</script>
 <script src="../../../../../assets/mapa-puntos.js?v=dc5b86f2"></script>
 <script>
 (function () {

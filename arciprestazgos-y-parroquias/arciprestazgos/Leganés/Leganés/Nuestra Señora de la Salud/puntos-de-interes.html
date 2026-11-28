@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Puntos de interés · Nuestra Señora de la Salud · Leganés · Geoestadística de la Diócesis de Getafe</title>
-<meta name="description" content="Entidades religiosas no católicas y centros educativos en el territorio de la parroquia Nuestra Señora de la Salud (Leganés)">
+<meta name="description" content="Entidades religiosas no católicas, centros educativos, hospitales y campus universitarios en el territorio de la parroquia Nuestra Señora de la Salud (Leganés)">
 <link rel="stylesheet" href="../../../../../assets/estilo.css?v=acb505ae">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 </head>
@@ -17,7 +17,7 @@
 <h2>Puntos de interés en el territorio parroquial</h2>
 <p>Parroquia Nuestra Señora de la Salud (Leganés) · Arciprestazgo de Leganés</p>
 <div class="puntos-selector"><label for="tipo-puntos">Tipo de puntos de interés</label>
-<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option></select></div>
+<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option><option value="hospitales">Hospitales</option><option value="campus">Campus universitarios</option></select></div>
 <section class="puntos" id="entidades">
 <h3>Entidades religiosas no católicas</h3>
 <figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-entidades" role="application" aria-label="Mapa de entidades religiosas no católicas en el territorio de la parroquia Nuestra Señora de la Salud"></div>
@@ -51,10 +51,27 @@
 </tbody></table></div>
 <p class="nota">Fuente: registro de centros educativos de la Comunidad de Madrid. Solo se recogen los centros en situación de alta.</p>
 </section>
+<section class="puntos" id="hospitales">
+<h3>Hospitales</h3>
+<figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-hospitales" role="application" aria-label="Mapa de hospitales en el territorio de la parroquia Nuestra Señora de la Salud"></div>
+<figcaption>El punto rojo marca la ubicación de la parroquia y los puntos verdes, la de cada hospital.</figcaption></figure>
+<p>1 hospital en el territorio de la parroquia (pública: 1).</p>
+<div class="tabla"><table class="desarrollos">
+<thead><tr><th>Hospital</th><th>Tipo</th><th>Dependencia</th><th>Camas</th><th>Domicilio</th></tr></thead>
+<tbody>
+<tr><td><strong>Hospital Universitario Severo Ochoa</strong></td><td>Hospitales Generales</td><td>Pública</td><td class="num">386</td><td>Avenida Orellana S/N, 28911 Leganés</td></tr>
+</tbody></table></div>
+<p class="nota">Fuente: Catálogo Nacional de Hospitales 2025, del Ministerio de Sanidad (datos a 31 de diciembre de 2024). Situación en el mapa: Nomecalles (Instituto de Estadística de la Comunidad de Madrid), capa «hospital».</p>
+</section>
+<section class="puntos" id="campus">
+<h3>Campus universitarios</h3>
+<p class="vacio">No hay ningún campus ni centro universitario en el territorio de esta parroquia.</p>
+</section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script src="territorio.js"></script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["entidades"] = {"color":"#e66c00","parroquia":"#a50f15","puntos":[{"n":"Grace General Assembly (Land of Solution)","lat":40.317799,"lng":-3.770951},{"n":"Iglesia Evangélica Casa de Oración","lat":40.325837,"lng":-3.770746}]};</script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["centros"] = {"color":"#0b3d91","parroquia":"#a50f15","puntos":[{"n":"ANTANES SCHOOL","lat":40.31094,"lng":-3.782284},{"n":"ENRIQUE TIERNO GALVAN","lat":40.317094,"lng":-3.772704},{"n":"FRANCISCO DE QUEVEDO","lat":40.322386,"lng":-3.772164},{"n":"LEGAMAR","lat":40.315672,"lng":-3.775301},{"n":"LOPE DE VEGA","lat":40.323165,"lng":-3.774233},{"n":"LOS PINOS","lat":40.323532,"lng":-3.773272},{"n":"MANUEL RODRIGUEZ SALES","lat":40.323734,"lng":-3.769955},{"n":"MANUEL RODRIGUEZ SALES","lat":40.323417,"lng":-3.770222},{"n":"PLANETA ENANO SEVERO OCHOA","lat":40.320667,"lng":-3.769261},{"n":"TECH FP ANTANES","lat":40.310504,"lng":-3.781408}]};</script>
+<script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["hospitales"] = {"color":"#1b7a3a","parroquia":"#a50f15","puntos":[{"n":"Hospital Universitario Severo Ochoa","lat":40.320604,"lng":-3.769307}]};</script>
 <script src="../../../../../assets/mapa-puntos.js?v=dc5b86f2"></script>
 <script>
 (function () {
