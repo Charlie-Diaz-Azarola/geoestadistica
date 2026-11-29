@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Puntos de interés · Nuestra Señora de la Asunción · Valdemoro · Geoestadística de la Diócesis de Getafe</title>
-<meta name="description" content="Entidades religiosas no católicas, centros educativos, hospitales y campus universitarios en el territorio de la parroquia Nuestra Señora de la Asunción (Valdemoro)">
+<meta name="description" content="Entidades religiosas no católicas, centros educativos, hospitales, campus universitarios, centros penitenciarios y centros de mayores en el territorio de la parroquia Nuestra Señora de la Asunción (Valdemoro)">
 <link rel="stylesheet" href="../../../../../assets/estilo.css?v=acb505ae">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 </head>
@@ -17,7 +17,7 @@
 <h2>Puntos de interés en el territorio parroquial</h2>
 <p>Parroquia Nuestra Señora de la Asunción (Valdemoro) · Arciprestazgo de Valdemoro</p>
 <div class="puntos-selector"><label for="tipo-puntos">Tipo de puntos de interés</label>
-<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option><option value="hospitales">Hospitales</option><option value="campus">Campus universitarios</option></select></div>
+<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option><option value="hospitales">Hospitales</option><option value="campus">Campus universitarios</option><option value="penitenciarios">Centros penitenciarios</option><option value="mayores">Residencias y centros de mayores</option></select></div>
 <section class="puntos" id="entidades">
 <h3>Entidades religiosas no católicas</h3>
 <figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-entidades" role="application" aria-label="Mapa de entidades religiosas no católicas en el territorio de la parroquia Nuestra Señora de la Asunción"></div>
@@ -82,11 +82,32 @@
 </tbody></table></div>
 <p class="nota">Fuente: capa «campus» de Nomecalles (Instituto de Estadística de la Comunidad de Madrid), que da también su situación en el mapa; aulas del Centro Asociado UNED Madrid Sur, según la web de la UNED, situadas con CartoCiudad (IGN) o con el registro de centros educativos de la Comunidad de Madrid; Centro Universitario de la Guardia Civil, según su web, situado con OpenStreetMap.</p>
 </section>
+<section class="puntos" id="penitenciarios">
+<h3>Centros penitenciarios</h3>
+<p class="vacio">No hay ningún centro penitenciario en el territorio de esta parroquia.</p>
+</section>
+<section class="puntos" id="mayores">
+<h3>Residencias y centros de mayores</h3>
+<figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-mayores" role="application" aria-label="Mapa de residencias y centros de mayores en el territorio de la parroquia Nuestra Señora de la Asunción"></div>
+<figcaption>El punto rojo marca la ubicación de la parroquia y los puntos amarillos, la de cada residencia o centro de mayores.</figcaption></figure>
+<p>5 residencias y centros de mayores en el territorio de la parroquia (residencia para personas dependientes: 2, centro de día: 1, hogar o club: 1, residencia mixta: 1).</p>
+<div class="tabla"><table class="desarrollos">
+<thead><tr><th>Centro</th><th>Tipo</th><th>Plazas</th><th>Naturaleza</th><th>Domicilio</th></tr></thead>
+<tbody>
+<tr><td><strong>CASABLANCA VALDEMORO, CENTRO DE DIA</strong></td><td>Centro de día</td><td class="num">30</td><td>Privada con ánimo de lucro</td><td>Calle Aragón, 2, 28341 Valdemoro</td></tr>
+<tr><td><strong>CASABLANCA VALDEMORO, RESIDENCIA DE PERSONAS MAYORES</strong></td><td>Residencia para personas dependientes</td><td class="num">160</td><td>Privada con ánimo de lucro</td><td>Calle Aragón, 2, 28341 Valdemoro</td></tr>
+<tr><td><strong>CENTRO DE MAYORES CASABLANCA VALDESUR</strong></td><td>Residencia para personas dependientes</td><td class="num">178</td><td>Privada con ánimo de lucro</td><td>Avda de Andalucía, 25, 28341 Valdemoro</td></tr>
+<tr><td><strong>CENTRO MUNICIPAL DE MAYORES DE VALDEMORO</strong></td><td>Hogar o club</td><td class="num">300</td><td>Pública</td><td>Calle General Martitegui, 4, 28341 Valdemoro</td></tr>
+<tr><td><strong>EL BALCON, RESIDENCIA DE PERSONAS MAYORES</strong></td><td>Residencia mixta</td><td class="num">118</td><td>Privada con ánimo de lucro</td><td>Calle Haití, 2, 28341 Valdemoro</td></tr>
+</tbody></table></div>
+<p class="nota">Fuente: Registro de centros de atención social de la Comunidad de Madrid (datos abiertos), sector «Personas mayores». Situación en el mapa: la del registro o, si falta, Nomecalles (Instituto de Estadística de la Comunidad de Madrid), capa «ssociales», o CartoCiudad (IGN).</p>
+</section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script src="territorio.js"></script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["entidades"] = {"color":"#e66c00","parroquia":"#a50f15","puntos":[{"n":"Centro Cristiano Familiar Apasionados por Jesús","lat":40.187691,"lng":-3.681012},{"n":"Comunidad Islámica Arrayan de Valdemoro","lat":40.190465,"lng":-3.685545},{"n":"Comunidad Islámica de Valdemoro","lat":40.193199,"lng":-3.683931},{"n":"Iglesia Evangélica Ejército de Salvación","lat":40.189554,"lng":-3.674217},{"n":"Parroquia Ortodoxa Rumana Santos Mártires Visarion, Sofronie y Oprea de Valdemoro","lat":40.18812,"lng":-3.674403}]};</script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["centros"] = {"color":"#0b3d91","parroquia":"#a50f15","puntos":[{"n":"AILANTOS","lat":40.189407,"lng":-3.680621},{"n":"ARZOBISPO MORCILLO","lat":40.191329,"lng":-3.678573},{"n":"BAOBAB","lat":40.189422,"lng":-3.681209},{"n":"COLEGIO NOBELIS","lat":40.19333,"lng":-3.698224},{"n":"E.O.I. DE VALDEMORO","lat":40.188685,"lng":-3.690094},{"n":"FRAY PEDRO DE AGUADO","lat":40.188821,"lng":-3.676139},{"n":"HERMANOS CORREA","lat":40.187309,"lng":-3.689645},{"n":"JACARANDA","lat":40.190513,"lng":-3.690195},{"n":"LOS OLIVOS","lat":40.184975,"lng":-3.682139},{"n":"MES PETITS","lat":40.195512,"lng":-3.678144},{"n":"NUESTRA SEÑORA DEL ROSARIO","lat":40.186823,"lng":-3.683473},{"n":"PEDRO ANTONIO DE ALARCÓN","lat":40.185214,"lng":-3.679816},{"n":"PEDRO LOPEZ DE LERENA","lat":40.190103,"lng":-3.689415},{"n":"SAMER CALASANZ","lat":40.196568,"lng":-3.677873},{"n":"SAN JOSE","lat":40.192169,"lng":-3.678276},{"n":"VILLA DE VALDEMORO","lat":40.18925,"lng":-3.682816}]};</script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["campus"] = {"color":"#555555","parroquia":"#a50f15","puntos":[{"n":"Aula de Valdemoro (Centro de Actividades Educativas)","lat":40.188654,"lng":-3.690378}]};</script>
+<script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["mayores"] = {"color":"#ffd000","parroquia":"#a50f15","puntos":[{"n":"CASABLANCA VALDEMORO, CENTRO DE DIA / CASABLANCA VALDEMORO, RESIDENCIA DE PERSONAS MAYORES","lat":40.186254,"lng":-3.686804},{"n":"CENTRO DE MAYORES CASABLANCA VALDESUR","lat":40.191202,"lng":-3.674166},{"n":"CENTRO MUNICIPAL DE MAYORES DE VALDEMORO","lat":40.190334,"lng":-3.680842},{"n":"EL BALCON, RESIDENCIA DE PERSONAS MAYORES","lat":40.183267,"lng":-3.693575}]};</script>
 <script src="../../../../../assets/mapa-puntos.js?v=dc5b86f2"></script>
 <script>
 (function () {

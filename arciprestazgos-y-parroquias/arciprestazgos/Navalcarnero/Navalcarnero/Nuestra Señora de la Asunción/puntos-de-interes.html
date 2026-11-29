@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Puntos de interés · Nuestra Señora de la Asunción · Navalcarnero · Geoestadística de la Diócesis de Getafe</title>
-<meta name="description" content="Entidades religiosas no católicas, centros educativos, hospitales y campus universitarios en el territorio de la parroquia Nuestra Señora de la Asunción (Navalcarnero)">
+<meta name="description" content="Entidades religiosas no católicas, centros educativos, hospitales, campus universitarios, centros penitenciarios y centros de mayores en el territorio de la parroquia Nuestra Señora de la Asunción (Navalcarnero)">
 <link rel="stylesheet" href="../../../../../assets/estilo.css?v=acb505ae">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 </head>
@@ -17,7 +17,7 @@
 <h2>Puntos de interés en el territorio parroquial</h2>
 <p>Parroquia Nuestra Señora de la Asunción (Navalcarnero) · Arciprestazgo de Navalcarnero</p>
 <div class="puntos-selector"><label for="tipo-puntos">Tipo de puntos de interés</label>
-<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option><option value="hospitales">Hospitales</option><option value="campus">Campus universitarios</option></select></div>
+<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option><option value="hospitales">Hospitales</option><option value="campus">Campus universitarios</option><option value="penitenciarios">Centros penitenciarios</option><option value="mayores">Residencias y centros de mayores</option></select></div>
 <section class="puntos" id="entidades">
 <h3>Entidades religiosas no católicas</h3>
 <figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-entidades" role="application" aria-label="Mapa de entidades religiosas no católicas en el territorio de la parroquia Nuestra Señora de la Asunción"></div>
@@ -99,11 +99,50 @@
 <h3>Campus universitarios</h3>
 <p class="vacio">No hay ningún campus ni centro universitario en el territorio de esta parroquia.</p>
 </section>
+<section class="puntos" id="penitenciarios">
+<h3>Centros penitenciarios</h3>
+<figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-penitenciarios" role="application" aria-label="Mapa de centros penitenciarios en el territorio de la parroquia Nuestra Señora de la Asunción"></div>
+<figcaption>El punto rojo marca la ubicación de la parroquia y los puntos cian, la de cada centro penitenciario.</figcaption></figure>
+<p>2 centros penitenciarios en el territorio de la parroquia.</p>
+<div class="tabla"><table class="desarrollos">
+<thead><tr><th>Centro</th><th>Tipo</th><th>Domicilio</th></tr></thead>
+<tbody>
+<tr><td><strong>Centro de Inserción Social Josefina Aldecoa</strong></td><td>Centro de inserción social</td><td>Autovía A-5, km 28 (junto al Centro Penitenciario Madrid IV), 28600 Navalcarnero</td></tr>
+<tr><td><strong>Centro Penitenciario Madrid IV</strong></td><td>Centro penitenciario</td><td>Carretera Nacional N-V, km 27,7, 28600 Navalcarnero</td></tr>
+</tbody></table></div>
+<p class="nota">Fuente: Secretaría General de Instituciones Penitenciarias, «Guía de medios de transporte a los centros penitenciarios». Situación en el mapa: Nomecalles (Instituto de Estadística de la Comunidad de Madrid), capa «carcel».</p>
+</section>
+<section class="puntos" id="mayores">
+<h3>Residencias y centros de mayores</h3>
+<figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-mayores" role="application" aria-label="Mapa de residencias y centros de mayores en el territorio de la parroquia Nuestra Señora de la Asunción"></div>
+<figcaption>El punto rojo marca la ubicación de la parroquia y los puntos amarillos, la de cada residencia o centro de mayores.</figcaption></figure>
+<p>13 residencias y centros de mayores en el territorio de la parroquia (residencia para personas dependientes: 7, residencia mixta: 3, centro de día: 2, hogar o club: 1).</p>
+<div class="tabla"><table class="desarrollos">
+<thead><tr><th>Centro</th><th>Tipo</th><th>Plazas</th><th>Naturaleza</th><th>Domicilio</th></tr></thead>
+<tbody>
+<tr><td><strong>CASAVERDE LA ASUNCION, RESIDENCIA DE PERSONAS MAYORES</strong></td><td>Residencia para personas dependientes</td><td class="num">70</td><td>Privada con ánimo de lucro</td><td>Paseo de la Estación, 18, 28600 Navalcarnero</td></tr>
+<tr><td><strong>CASAVERDE NAVALCARNERO II, RESIDENCIA DE PERSONAS MAYORES</strong></td><td>Residencia para personas dependientes</td><td class="num">126</td><td>Privada con ánimo de lucro</td><td>Calle Don José María López Malla, 3, 28600 Navalcarnero</td></tr>
+<tr><td><strong>CASAVERDE NAVALCARNERO, RESIDENCIA DE PERSONAS MAYORES</strong></td><td>Residencia para personas dependientes</td><td class="num">146</td><td>Privada con ánimo de lucro</td><td>Calle Don José María lópez malla, 3, 28600 Navalcarnero</td></tr>
+<tr><td><strong>CENTRO DE DÍA MUNICIPAL MARIANA DE AUSTRIA DE NAVALCARNERO</strong></td><td>Centro de día</td><td class="num">120</td><td>Pública</td><td>Calle de la Doctora, 8, 28600 Navalcarnero</td></tr>
+<tr><td><strong>CENTRO MUNICIPAL DE PERSONAS MAYORES DE NAVALCARNERO</strong></td><td>Hogar o club</td><td class="num">150</td><td>Pública</td><td>Calle del Pozo del Concejo, 9, 28600 Navalcarnero</td></tr>
+<tr><td><strong>LA AURORA DE NAVALCARNERO, CENTRO DE DIA</strong></td><td>Centro de día</td><td class="num">40</td><td>Privada con ánimo de lucro</td><td>Paseo de Don Miguel Ribagorda Gómez, 1, 28600 Navalcarnero</td></tr>
+<tr><td><strong>LA AURORA, RESIDENCIA DE PERSONAS MAYORES</strong></td><td>Residencia mixta</td><td class="num">177</td><td>Privada con ánimo de lucro</td><td>Paseo de Don Miguel Ribagorda Gómez, 1, 28600 Navalcarnero</td></tr>
+<tr><td><strong>LAS ROSAS DEL CAMINO, RESIDENCIA DE PERSONAS MAYORES</strong></td><td>Residencia para personas dependientes</td><td class="num">34</td><td>Privada sin ánimo de lucro</td><td>Calle de San Roque, 77, 28600 Navalcarnero</td></tr>
+<tr><td><strong>MUNICIPAL NAVALCARNERO (VIRGEN DE LA CONCEPCIÓN), RESIDENCIA DE PERSONAS MAYORES</strong></td><td>Residencia para personas dependientes</td><td class="num">78</td><td>Pública</td><td>Plaza de Buenavista, 19, 28600 Navalcarnero</td></tr>
+<tr><td><strong>NAVA REAL, RESIDENCIA DE PERSONAS MAYORES</strong></td><td>Residencia mixta</td><td class="num">224</td><td>Privada con ánimo de lucro</td><td>Calle de la Ronda de San Juan, 11, 28600 Navalcarnero</td></tr>
+<tr><td><strong>NAVALCARNERO, RESIDENCIA DE PERSONAS MAYORES</strong></td><td>Residencia para personas dependientes</td><td class="num">75</td><td>Pública</td><td>Calle Victimas del Terrorismo, S/N, 28600 Navalcarnero</td></tr>
+<tr><td><strong>RESIDENCIA DE PERSONAS MAYORES ALBA NAVALCARNERO</strong></td><td>Residencia para personas dependientes</td><td class="num">83</td><td>Privada con ánimo de lucro</td><td>Paseo del Alparrache, 19, 28600 Navalcarnero</td></tr>
+<tr><td><strong>RESIDENCIA DE PERSONAS MAYORES LOS MANZANOS</strong></td><td>Residencia mixta</td><td class="num">36</td><td>Privada con ánimo de lucro</td><td>Calle Gredos, 37, 28600 Navalcarnero</td></tr>
+</tbody></table></div>
+<p class="nota">Fuente: Registro de centros de atención social de la Comunidad de Madrid (datos abiertos), sector «Personas mayores». Situación en el mapa: la del registro o, si falta, Nomecalles (Instituto de Estadística de la Comunidad de Madrid), capa «ssociales», o CartoCiudad (IGN).</p>
+</section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script src="territorio.js"></script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["entidades"] = {"color":"#e66c00","parroquia":"#a50f15","puntos":[{"n":"Comunidad Islámica de Navalcarnero, Mezquita Mohsimin","lat":40.29356,"lng":-4.007233},{"n":"Diócesis de San Agustín de Canterbury","lat":40.287982,"lng":-4.005376},{"n":"Iglesia Española Reformada Episcopal (Iglesia de San Miguel)","lat":40.289175,"lng":-4.011177},{"n":"Iglesia Evangélica Buenas Noticias de Navalcarnero","lat":40.285884,"lng":-4.012126},{"n":"Iglesia Evangélica Filadelfia","lat":40.291591,"lng":-4.01163},{"n":"Iglesia Luterana de la Buena Fe","lat":40.290416,"lng":-4.010241},{"n":"La Peña de Horeb","lat":40.287767,"lng":-4.006948},{"n":"Parroquia Ortodoxa Rumana Santo Jerarca Luca Arzobispo de Crimea","lat":40.286319,"lng":-4.014943}]};</script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["centros"] = {"color":"#0b3d91","parroquia":"#a50f15","puntos":[{"n":"ALBORADA","lat":40.291348,"lng":-3.960075},{"n":"BARCO DE PAPEL","lat":40.281205,"lng":-4.014831},{"n":"CAMPANILLA / GLORIA FUERTES / SUR-13 NAVALCARNERO","lat":40.287372,"lng":-4.013311},{"n":"CARLOS RUIZ","lat":40.287695,"lng":-4.010387},{"n":"CARMEN MARTIN GAITE","lat":40.287511,"lng":-4.020066},{"n":"COLEGIO SEI CONCEPCIÓN","lat":40.302706,"lng":-4.005951},{"n":"EL PATIO","lat":40.287333,"lng":-4.012605},{"n":"EQUIPO ATENCION TEMPRANA NAVALCARNERO / EQUIPO GENERAL NAVALCARNERO","lat":40.289598,"lng":-4.017297},{"n":"FELIPE IV","lat":40.291777,"lng":-4.017471},{"n":"JOSE JALON","lat":40.28323,"lng":-4.018202},{"n":"KINDER SCHOOL","lat":40.299939,"lng":-3.977752},{"n":"LITTLE RAINBOWS","lat":40.299265,"lng":-3.979661},{"n":"MARIA MARTIN","lat":40.293666,"lng":-3.996098},{"n":"NAVALCARNERO","lat":40.290074,"lng":-4.01341},{"n":"PITUFOS","lat":40.287242,"lng":-4.011674},{"n":"PROFESOR ANGEL YSERN","lat":40.293161,"lng":-4.01068},{"n":"SAN LUIS GONZAGA","lat":40.285631,"lng":-4.005274},{"n":"SUEÑOS","lat":40.2841,"lng":-4.013462},{"n":"TREBOLE","lat":40.289082,"lng":-4.020713},{"n":"VILLA DE NAVALCARNERO","lat":40.285243,"lng":-4.007456}]};</script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["hospitales"] = {"color":"#1b7a3a","parroquia":"#a50f15","puntos":[{"n":"Hospital Casaverde de Madrid","lat":40.28639,"lng":-4.006003}]};</script>
+<script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["penitenciarios"] = {"color":"#00b8d4","parroquia":"#a50f15","puntos":[{"n":"Centro de Inserción Social Josefina Aldecoa","lat":40.292977,"lng":-3.963569},{"n":"Centro Penitenciario Madrid IV","lat":40.291008,"lng":-3.959835}]};</script>
+<script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["mayores"] = {"color":"#ffd000","parroquia":"#a50f15","puntos":[{"n":"CASAVERDE LA ASUNCION, RESIDENCIA DE PERSONAS MAYORES","lat":40.293165,"lng":-4.010174},{"n":"CASAVERDE NAVALCARNERO II, RESIDENCIA DE PERSONAS MAYORES / CASAVERDE NAVALCARNERO, RESIDENCIA DE PERSONAS MAYORES","lat":40.286211,"lng":-4.005953},{"n":"CENTRO DE DÍA MUNICIPAL MARIANA DE AUSTRIA DE NAVALCARNERO","lat":40.290048,"lng":-4.014257},{"n":"CENTRO MUNICIPAL DE PERSONAS MAYORES DE NAVALCARNERO","lat":40.287047,"lng":-4.014424},{"n":"LA AURORA DE NAVALCARNERO, CENTRO DE DIA / LA AURORA, RESIDENCIA DE PERSONAS MAYORES","lat":40.294282,"lng":-4.010155},{"n":"LAS ROSAS DEL CAMINO, RESIDENCIA DE PERSONAS MAYORES","lat":40.283852,"lng":-4.011953},{"n":"MUNICIPAL NAVALCARNERO (VIRGEN DE LA CONCEPCIÓN), RESIDENCIA DE PERSONAS MAYORES","lat":40.291674,"lng":-4.015823},{"n":"NAVA REAL, RESIDENCIA DE PERSONAS MAYORES","lat":40.292135,"lng":-4.009535},{"n":"NAVALCARNERO, RESIDENCIA DE PERSONAS MAYORES","lat":40.294678,"lng":-3.996784},{"n":"RESIDENCIA DE PERSONAS MAYORES ALBA NAVALCARNERO","lat":40.291797,"lng":-3.995412},{"n":"RESIDENCIA DE PERSONAS MAYORES LOS MANZANOS","lat":40.280665,"lng":-4.02608}]};</script>
 <script src="../../../../../assets/mapa-puntos.js?v=dc5b86f2"></script>
 <script>
 (function () {

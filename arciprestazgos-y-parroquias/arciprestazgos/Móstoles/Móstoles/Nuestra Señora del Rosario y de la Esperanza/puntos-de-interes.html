@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Puntos de interés · Nuestra Señora del Rosario y de la Esperanza · Móstoles · Geoestadística de la Diócesis de Getafe</title>
-<meta name="description" content="Entidades religiosas no católicas, centros educativos, hospitales y campus universitarios en el territorio de la parroquia Nuestra Señora del Rosario y de la Esperanza (Móstoles)">
+<meta name="description" content="Entidades religiosas no católicas, centros educativos, hospitales, campus universitarios, centros penitenciarios y centros de mayores en el territorio de la parroquia Nuestra Señora del Rosario y de la Esperanza (Móstoles)">
 <link rel="stylesheet" href="../../../../../assets/estilo.css?v=acb505ae">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 </head>
@@ -17,7 +17,7 @@
 <h2>Puntos de interés en el territorio parroquial</h2>
 <p>Parroquia Nuestra Señora del Rosario y de la Esperanza (Móstoles) · Arciprestazgo de Móstoles</p>
 <div class="puntos-selector"><label for="tipo-puntos">Tipo de puntos de interés</label>
-<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option><option value="hospitales">Hospitales</option><option value="campus">Campus universitarios</option></select></div>
+<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option><option value="hospitales">Hospitales</option><option value="campus">Campus universitarios</option><option value="penitenciarios">Centros penitenciarios</option><option value="mayores">Residencias y centros de mayores</option></select></div>
 <section class="puntos" id="entidades">
 <h3>Entidades religiosas no católicas</h3>
 <figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-entidades" role="application" aria-label="Mapa de entidades religiosas no católicas en el territorio de la parroquia Nuestra Señora del Rosario y de la Esperanza"></div>
@@ -64,10 +64,30 @@
 <h3>Campus universitarios</h3>
 <p class="vacio">No hay ningún campus ni centro universitario en el territorio de esta parroquia.</p>
 </section>
+<section class="puntos" id="penitenciarios">
+<h3>Centros penitenciarios</h3>
+<p class="vacio">No hay ningún centro penitenciario en el territorio de esta parroquia.</p>
+</section>
+<section class="puntos" id="mayores">
+<h3>Residencias y centros de mayores</h3>
+<figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-mayores" role="application" aria-label="Mapa de residencias y centros de mayores en el territorio de la parroquia Nuestra Señora del Rosario y de la Esperanza"></div>
+<figcaption>El punto rojo marca la ubicación de la parroquia y los puntos amarillos, la de cada residencia o centro de mayores.</figcaption></figure>
+<p>4 residencias y centros de mayores en el territorio de la parroquia (centro de día: 2, hogar o club: 1, residencia para personas dependientes: 1).</p>
+<div class="tabla"><table class="desarrollos">
+<thead><tr><th>Centro</th><th>Tipo</th><th>Plazas</th><th>Naturaleza</th><th>Domicilio</th></tr></thead>
+<tbody>
+<tr><td><strong>CENTRO DE DIA LA ATALAYA DE MOSTOLES</strong></td><td>Centro de día</td><td class="num">33</td><td>Privada con ánimo de lucro</td><td>Calle Larra, 17, 28935 Móstoles</td></tr>
+<tr><td><strong>CENTRO DE DIA LAS CAMELIAS</strong></td><td>Centro de día</td><td class="num">75</td><td>Privada con ánimo de lucro</td><td>Avda Olímpica, 36, 28935 Móstoles</td></tr>
+<tr><td><strong>CENTRO DE PERSONAS MAYORES EL SOTO</strong></td><td>Hogar o club</td><td class="num">150</td><td>Pública</td><td>Avda Olímpica, 36, 28935 Móstoles</td></tr>
+<tr><td><strong>LAS CAMELIAS, RESIDENCIA DE PERSONAS MAYORES</strong></td><td>Residencia para personas dependientes</td><td class="num">231</td><td>Privada con ánimo de lucro</td><td>Avda Olímpica, 36, 28935 Móstoles</td></tr>
+</tbody></table></div>
+<p class="nota">Fuente: Registro de centros de atención social de la Comunidad de Madrid (datos abiertos), sector «Personas mayores». Situación en el mapa: la del registro o, si falta, Nomecalles (Instituto de Estadística de la Comunidad de Madrid), capa «ssociales», o CartoCiudad (IGN).</p>
+</section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script src="territorio.js"></script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["entidades"] = {"color":"#e66c00","parroquia":"#a50f15","puntos":[{"n":"Baha'i de Móstoles","lat":40.322114,"lng":-3.883516},{"n":"Iglesia Evangélica Buenas Noticias de Móstoles","lat":40.322832,"lng":-3.882886},{"n":"Iglesia Evangélica Buenas Noticias de Móstoles","lat":40.326161,"lng":-3.883139}]};</script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["centros"] = {"color":"#0b3d91","parroquia":"#a50f15","puntos":[{"n":"ALFONSO R. CASTELAO","lat":40.321684,"lng":-3.87936},{"n":"ANTONIO GALA","lat":40.322199,"lng":-3.882722},{"n":"CENETED / COLEGIO VILLAEUROPA","lat":40.32271,"lng":-3.878291},{"n":"EL SOTO","lat":40.32548,"lng":-3.883718},{"n":"ESCUELA DE HOSTELERIA Y TURISMO SIMONE ORTEGA","lat":40.320887,"lng":-3.881139},{"n":"FELIPE TRIGO","lat":40.320376,"lng":-3.880732},{"n":"JUAN OCAÑA","lat":40.32556,"lng":-3.885037},{"n":"MANUEL DE FALLA","lat":40.328063,"lng":-3.884069},{"n":"MARIA MONTESSORI","lat":40.321585,"lng":-3.881807},{"n":"PIO BAROJA","lat":40.324723,"lng":-3.883779}]};</script>
+<script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["mayores"] = {"color":"#ffd000","parroquia":"#a50f15","puntos":[{"n":"CENTRO DE DIA LA ATALAYA DE MOSTOLES","lat":40.322554,"lng":-3.881067},{"n":"CENTRO DE DIA LAS CAMELIAS / CENTRO DE PERSONAS MAYORES EL SOTO / LAS CAMELIAS, RESIDENCIA DE PERSONAS MAYORES","lat":40.329171,"lng":-3.882918}]};</script>
 <script src="../../../../../assets/mapa-puntos.js?v=dc5b86f2"></script>
 <script>
 (function () {

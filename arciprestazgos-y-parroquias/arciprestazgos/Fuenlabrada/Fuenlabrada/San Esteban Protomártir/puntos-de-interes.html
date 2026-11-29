@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Puntos de interés · San Esteban Protomártir · Fuenlabrada · Geoestadística de la Diócesis de Getafe</title>
-<meta name="description" content="Entidades religiosas no católicas, centros educativos, hospitales y campus universitarios en el territorio de la parroquia San Esteban Protomártir (Fuenlabrada)">
+<meta name="description" content="Entidades religiosas no católicas, centros educativos, hospitales, campus universitarios, centros penitenciarios y centros de mayores en el territorio de la parroquia San Esteban Protomártir (Fuenlabrada)">
 <link rel="stylesheet" href="../../../../../assets/estilo.css?v=acb505ae">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 </head>
@@ -17,7 +17,7 @@
 <h2>Puntos de interés en el territorio parroquial</h2>
 <p>Parroquia San Esteban Protomártir (Fuenlabrada) · Arciprestazgo de Fuenlabrada</p>
 <div class="puntos-selector"><label for="tipo-puntos">Tipo de puntos de interés</label>
-<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option><option value="hospitales">Hospitales</option><option value="campus">Campus universitarios</option></select></div>
+<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option><option value="hospitales">Hospitales</option><option value="campus">Campus universitarios</option><option value="penitenciarios">Centros penitenciarios</option><option value="mayores">Residencias y centros de mayores</option></select></div>
 <section class="puntos" id="entidades">
 <h3>Entidades religiosas no católicas</h3>
 <figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-entidades" role="application" aria-label="Mapa de entidades religiosas no católicas en el territorio de la parroquia San Esteban Protomártir"></div>
@@ -82,10 +82,33 @@
 <h3>Campus universitarios</h3>
 <p class="vacio">No hay ningún campus ni centro universitario en el territorio de esta parroquia.</p>
 </section>
+<section class="puntos" id="penitenciarios">
+<h3>Centros penitenciarios</h3>
+<p class="vacio">No hay ningún centro penitenciario en el territorio de esta parroquia.</p>
+</section>
+<section class="puntos" id="mayores">
+<h3>Residencias y centros de mayores</h3>
+<figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-mayores" role="application" aria-label="Mapa de residencias y centros de mayores en el territorio de la parroquia San Esteban Protomártir"></div>
+<figcaption>El punto rojo marca la ubicación de la parroquia y los puntos amarillos, la de cada residencia o centro de mayores.</figcaption></figure>
+<p>7 residencias y centros de mayores en el territorio de la parroquia (centro de día: 4, hogar o club: 2, residencia para personas dependientes: 1).</p>
+<div class="tabla"><table class="desarrollos">
+<thead><tr><th>Centro</th><th>Tipo</th><th>Plazas</th><th>Naturaleza</th><th>Domicilio</th></tr></thead>
+<tbody>
+<tr><td><strong>CENTRO  DE ESTANCIAS DIURNAS MUNICIPAL  &quot;RAMON RUBIAL&quot;</strong></td><td>Centro de día</td><td class="num">20</td><td>Pública</td><td>Calle Majadahonda, 5, 28945 Fuenlabrada</td></tr>
+<tr><td><strong>CENTRO DE DIA AYUNTAMIENTO DE FUENLABRADA RAMON RUBIAL</strong></td><td>Centro de día</td><td class="num">50</td><td>Pública</td><td>Calle Majadahonda, 2, 28945 Fuenlabrada</td></tr>
+<tr><td><strong>CENTRO DE DIA SAN ESTEBAN</strong></td><td>Centro de día</td><td class="num">141</td><td>Privada con ánimo de lucro</td><td>Calle Vega, 2, 28944 Fuenlabrada</td></tr>
+<tr><td><strong>CENTRO DE DIA SENIOR</strong></td><td>Centro de día</td><td class="num">50</td><td>Privada con ánimo de lucro</td><td>Calle del Plata, 3, 28944 Fuenlabrada</td></tr>
+<tr><td><strong>CENTRO MUNICIPAL DE MAYORES RAMON RUBIAL</strong></td><td>Hogar o club</td><td class="num">600</td><td>Pública</td><td>Calle Majadahonda, 5, 28945 Fuenlabrada</td></tr>
+<tr><td><strong>CENTRO MUNICIPAL MAYORES FERRER I GUARDIA</strong></td><td>Hogar o club</td><td class="num">365</td><td>Pública</td><td>Trva de la Arena, 2, 28944 Fuenlabrada</td></tr>
+<tr><td><strong>RESIDENCIA DE MAYORES DE FUENLABRADA</strong></td><td>Residencia para personas dependientes</td><td class="num">198</td><td>Privada con ánimo de lucro</td><td>Avda de la Hispanidad, 60, 28945 Fuenlabrada</td></tr>
+</tbody></table></div>
+<p class="nota">Fuente: Registro de centros de atención social de la Comunidad de Madrid (datos abiertos), sector «Personas mayores». Situación en el mapa: la del registro o, si falta, Nomecalles (Instituto de Estadística de la Comunidad de Madrid), capa «ssociales», o CartoCiudad (IGN).</p>
+</section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script src="territorio.js"></script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["entidades"] = {"color":"#e66c00","parroquia":"#a50f15","puntos":[{"n":"Comunidad Religiosa Islámica Mezquita Al-Sunna de Fuenlabrada / Iglesia Cuerpo de Cristo / Iglesia Evangélica de la Restauración Divina","lat":40.280848,"lng":-3.799855},{"n":"Divine Healing Ministry International-Ministerio de Sanación Internacional / Iglesia IPUE Tabernáculo de Vida-Fuenlabrada","lat":40.279787,"lng":-3.772148},{"n":"Heaven on Earth Prayer Ministries International (Ministerio Internacional de Oración del Cielo en la Tierra)","lat":40.28349,"lng":-3.788928},{"n":"Iglesia Adventista de la Promesa","lat":40.284635,"lng":-3.796458},{"n":"Iglesia Alianza Cristiana y Misionera Vida y Familia","lat":40.285709,"lng":-3.781663},{"n":"Iglesia Celestial de Cristo Parroquia de Fuenlabrada (Celestial Church of Christ - Ayilara Parish)","lat":40.281422,"lng":-3.784216},{"n":"Iglesia de Dios Todopoderoso","lat":40.279807,"lng":-3.78313},{"n":"Iglesia Evangélica Lord´s Chosen Charistmatic Revival Church-Iglesia Revivida Carismática De Los Elegidos Del Señor","lat":40.282365,"lng":-3.780777},{"n":"Iglesia Evangélica Nueva Vida Fuenlabrada","lat":40.287341,"lng":-3.791627},{"n":"Iglesia Pentecostal Ministerio Torre Fuerte","lat":40.280515,"lng":-3.788028},{"n":"Iglesia Pentecostal Unida en Europa","lat":40.280396,"lng":-3.77759},{"n":"Philadelphia International Outreach Ministries","lat":40.282584,"lng":-3.790614},{"n":"Reigning By Grace Ministries","lat":40.282123,"lng":-3.781376},{"n":"Salón del Reino de los Testigos Cristianos de Jehová","lat":40.281211,"lng":-3.794831}]};</script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["centros"] = {"color":"#0b3d91","parroquia":"#a50f15","puntos":[{"n":"GREEN PEACE","lat":40.28616,"lng":-3.788198},{"n":"LOPE DE VEGA","lat":40.283226,"lng":-3.787835},{"n":"LOS MINIONS","lat":40.287746,"lng":-3.793463},{"n":"MEDAC FUENLABRADA","lat":40.284054,"lng":-3.78395},{"n":"MUNDO CHIQUININOS","lat":40.279982,"lng":-3.791855},{"n":"PABLO PICASSO","lat":40.284531,"lng":-3.791967},{"n":"SAN ESTEBAN","lat":40.286578,"lng":-3.78905},{"n":"SANTIAGO RAMON Y CAJAL","lat":40.279192,"lng":-3.795398},{"n":"VALLE DE ORDESA","lat":40.285414,"lng":-3.787966}]};</script>
+<script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["mayores"] = {"color":"#ffd000","parroquia":"#a50f15","puntos":[{"n":"CENTRO  DE ESTANCIAS DIURNAS MUNICIPAL  \"RAMON RUBIAL\" / CENTRO MUNICIPAL DE MAYORES RAMON RUBIAL","lat":40.287591,"lng":-3.796379},{"n":"CENTRO DE DIA AYUNTAMIENTO DE FUENLABRADA RAMON RUBIAL","lat":40.287413,"lng":-3.796095},{"n":"CENTRO DE DIA SAN ESTEBAN","lat":40.279863,"lng":-3.788207},{"n":"CENTRO DE DIA SENIOR","lat":40.284126,"lng":-3.789233},{"n":"CENTRO MUNICIPAL MAYORES FERRER I GUARDIA","lat":40.281425,"lng":-3.795566},{"n":"RESIDENCIA DE MAYORES DE FUENLABRADA","lat":40.280026,"lng":-3.770694}]};</script>
 <script src="../../../../../assets/mapa-puntos.js?v=dc5b86f2"></script>
 <script>
 (function () {

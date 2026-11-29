@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Puntos de interés · Santa María Magdalena · Ciempozuelos · Geoestadística de la Diócesis de Getafe</title>
-<meta name="description" content="Entidades religiosas no católicas, centros educativos, hospitales y campus universitarios en el territorio de la parroquia Santa María Magdalena (Ciempozuelos)">
+<meta name="description" content="Entidades religiosas no católicas, centros educativos, hospitales, campus universitarios, centros penitenciarios y centros de mayores en el territorio de la parroquia Santa María Magdalena (Ciempozuelos)">
 <link rel="stylesheet" href="../../../../../assets/estilo.css?v=acb505ae">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 </head>
@@ -17,7 +17,7 @@
 <h2>Puntos de interés en el territorio parroquial</h2>
 <p>Parroquia Santa María Magdalena (Ciempozuelos) · Arciprestazgo de Valdemoro</p>
 <div class="puntos-selector"><label for="tipo-puntos">Tipo de puntos de interés</label>
-<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option><option value="hospitales">Hospitales</option><option value="campus">Campus universitarios</option></select></div>
+<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option><option value="hospitales">Hospitales</option><option value="campus">Campus universitarios</option><option value="penitenciarios">Centros penitenciarios</option><option value="mayores">Residencias y centros de mayores</option></select></div>
 <section class="puntos" id="entidades">
 <h3>Entidades religiosas no católicas</h3>
 <figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-entidades" role="application" aria-label="Mapa de entidades religiosas no católicas en el territorio de la parroquia Santa María Magdalena"></div>
@@ -89,12 +89,37 @@
 </tbody></table></div>
 <p class="nota">Fuente: capa «campus» de Nomecalles (Instituto de Estadística de la Comunidad de Madrid), que da también su situación en el mapa; aulas del Centro Asociado UNED Madrid Sur, según la web de la UNED, situadas con CartoCiudad (IGN) o con el registro de centros educativos de la Comunidad de Madrid; Centro Universitario de la Guardia Civil, según su web, situado con OpenStreetMap.</p>
 </section>
+<section class="puntos" id="penitenciarios">
+<h3>Centros penitenciarios</h3>
+<p class="vacio">No hay ningún centro penitenciario en el territorio de esta parroquia.</p>
+</section>
+<section class="puntos" id="mayores">
+<h3>Residencias y centros de mayores</h3>
+<figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-mayores" role="application" aria-label="Mapa de residencias y centros de mayores en el territorio de la parroquia Santa María Magdalena"></div>
+<figcaption>El punto rojo marca la ubicación de la parroquia y los puntos amarillos, la de cada residencia o centro de mayores.</figcaption></figure>
+<p>9 residencias y centros de mayores en el territorio de la parroquia (residencia para personas dependientes: 6, centro de día: 2, residencia mixta: 1).</p>
+<div class="tabla"><table class="desarrollos">
+<thead><tr><th>Centro</th><th>Tipo</th><th>Plazas</th><th>Naturaleza</th><th>Domicilio</th></tr></thead>
+<tbody>
+<tr><td><strong>C.A. BENITO MENNI, RESIDENCIA DE PERSONAS MAYORES</strong></td><td>Residencia para personas dependientes</td><td class="num">208</td><td>Privada sin ánimo de lucro</td><td>Calle de los Jardines, 1, 28350 Ciempozuelos</td></tr>
+<tr><td><strong>CENTRO DE DIA VIRGEN DEL CONSUELO</strong></td><td>Centro de día</td><td class="num">10</td><td>Privada con ánimo de lucro</td><td>Avda de los Toreros, 4, 28350 Ciempozuelos</td></tr>
+<tr><td><strong>LAS VEGAS, CENTRO DE DIA</strong></td><td>Centro de día</td><td class="num">20</td><td>Pública</td><td>Calle Cabañeros, 1, 28350 Ciempozuelos</td></tr>
+<tr><td><strong>LAS VEGAS, RESIDENCIA PARA PERSONAS MAYORES</strong></td><td>Residencia para personas dependientes</td><td class="num">78</td><td>Pública</td><td>Calle Cabañeros, 1, 28350 Ciempozuelos</td></tr>
+<tr><td><strong>PABLO NERUDA, RESIDENCIA DE PERSONAS MAYORES</strong></td><td>Residencia mixta</td><td class="num">103</td><td>Privada con ánimo de lucro</td><td>Calle de Santa Clara, 1, 28350 Ciempozuelos</td></tr>
+<tr><td><strong>PALACIOS, RESIDENCIA DE PERSONAS MAYORES</strong></td><td>Residencia para personas dependientes</td><td class="num">84</td><td>Privada con ánimo de lucro</td><td>Paseo de la Estación, 16, 28350 Ciempozuelos</td></tr>
+<tr><td><strong>RESIDENCIA PARA MAYORES CASAQUINTA, RESIDENCIA DE PERSONAS MAYORES</strong></td><td>Residencia para personas dependientes</td><td class="num">320</td><td>Privada sin ánimo de lucro</td><td>Avda de San Juan de Dios, 3, 28350 Ciempozuelos</td></tr>
+<tr><td><strong>SAN JUAN DE DIOS CIEMPOZUELOS, RESIDENCIA DE PERSONAS MAYORES</strong></td><td>Residencia para personas dependientes</td><td class="num">278</td><td>Privada sin ánimo de lucro</td><td>Avda de San Juan de Dios, 1, 28350 Ciempozuelos</td></tr>
+<tr><td><strong>VIRGEN DEL CONSUELO, RESIDENCIA PERSONAS MAYORES</strong></td><td>Residencia para personas dependientes</td><td class="num">73</td><td>Privada con ánimo de lucro</td><td>Avda de los Toreros, 4, 28350 Ciempozuelos</td></tr>
+</tbody></table></div>
+<p class="nota">Fuente: Registro de centros de atención social de la Comunidad de Madrid (datos abiertos), sector «Personas mayores». Situación en el mapa: la del registro o, si falta, Nomecalles (Instituto de Estadística de la Comunidad de Madrid), capa «ssociales», o CartoCiudad (IGN).</p>
+</section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script src="territorio.js"></script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["entidades"] = {"color":"#e66c00","parroquia":"#a50f15","puntos":[{"n":"Comunidad Musulmana de Ciempozuelos","lat":40.15726,"lng":-3.62393},{"n":"Iglesia Centro Cristiano El Renuevo de Ciempozuelos","lat":40.16371,"lng":-3.635643},{"n":"Iglesia Evangélica Filadelfia","lat":40.16265,"lng":-3.619167},{"n":"Iglesia Evangélica Gran Rey de Madrid Asambleas de Dios","lat":40.159447,"lng":-3.615487},{"n":"Salón del Reino de los Testigos Cristianos de Jehová","lat":40.157449,"lng":-3.630099}]};</script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["centros"] = {"color":"#0b3d91","parroquia":"#a50f15","puntos":[{"n":"ANDRES SEGOVIA","lat":40.16592,"lng":-3.622984},{"n":"ARCO IRIS","lat":40.159628,"lng":-3.623655},{"n":"BLANCAS Y NEGRAS","lat":40.160087,"lng":-3.620395},{"n":"CARACOL COL COL","lat":40.153277,"lng":-3.630195},{"n":"CIEMPOZUELOS","lat":40.158835,"lng":-3.618645},{"n":"COLORINES","lat":40.154228,"lng":-3.624192},{"n":"ELOY SAAVEDRA","lat":40.152682,"lng":-3.626808},{"n":"FRANCISCO UMBRAL","lat":40.161572,"lng":-3.627266},{"n":"JUAN CARLOS I","lat":40.153646,"lng":-3.620254},{"n":"MI BICHITO","lat":40.155529,"lng":-3.630251},{"n":"PIO PIO 4","lat":40.136393,"lng":-3.652906},{"n":"SAN JUAN DE DIOS","lat":40.159265,"lng":-3.610547},{"n":"VENTURA RODRIGUEZ","lat":40.156516,"lng":-3.627607},{"n":"VIRGEN DEL CONSUELO","lat":40.1565,"lng":-3.620597}]};</script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["hospitales"] = {"color":"#1b7a3a","parroquia":"#a50f15","puntos":[{"n":"Centro San Juan de Dios Ciempozuelos","lat":40.160362,"lng":-3.61435},{"n":"Complejo Asistencial Benito Menni","lat":40.156067,"lng":-3.618937}]};</script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["campus"] = {"color":"#555555","parroquia":"#a50f15","puntos":[{"n":"Campus UPCO (Ciempozuelos)","lat":40.160333,"lng":-3.612958}]};</script>
+<script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["mayores"] = {"color":"#ffd000","parroquia":"#a50f15","puntos":[{"n":"C.A. BENITO MENNI, RESIDENCIA DE PERSONAS MAYORES","lat":40.156191,"lng":-3.619455},{"n":"CENTRO DE DIA VIRGEN DEL CONSUELO / VIRGEN DEL CONSUELO, RESIDENCIA PERSONAS MAYORES","lat":40.156186,"lng":-3.630375},{"n":"LAS VEGAS, CENTRO DE DIA / LAS VEGAS, RESIDENCIA PARA PERSONAS MAYORES","lat":40.153926,"lng":-3.63343},{"n":"PABLO NERUDA, RESIDENCIA DE PERSONAS MAYORES","lat":40.161315,"lng":-3.621545},{"n":"PALACIOS, RESIDENCIA DE PERSONAS MAYORES","lat":40.159039,"lng":-3.614138},{"n":"RESIDENCIA PARA MAYORES CASAQUINTA, RESIDENCIA DE PERSONAS MAYORES","lat":40.160564,"lng":-3.611886},{"n":"SAN JUAN DE DIOS CIEMPOZUELOS, RESIDENCIA DE PERSONAS MAYORES","lat":40.160288,"lng":-3.613104}]};</script>
 <script src="../../../../../assets/mapa-puntos.js?v=dc5b86f2"></script>
 <script>
 (function () {

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Puntos de interés · Nuestra Señora de la Asunción · Móstoles · Geoestadística de la Diócesis de Getafe</title>
-<meta name="description" content="Entidades religiosas no católicas, centros educativos, hospitales y campus universitarios en el territorio de la parroquia Nuestra Señora de la Asunción (Móstoles)">
+<meta name="description" content="Entidades religiosas no católicas, centros educativos, hospitales, campus universitarios, centros penitenciarios y centros de mayores en el territorio de la parroquia Nuestra Señora de la Asunción (Móstoles)">
 <link rel="stylesheet" href="../../../../../assets/estilo.css?v=acb505ae">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 </head>
@@ -17,7 +17,7 @@
 <h2>Puntos de interés en el territorio parroquial</h2>
 <p>Parroquia Nuestra Señora de la Asunción (Móstoles) · Arciprestazgo de Móstoles</p>
 <div class="puntos-selector"><label for="tipo-puntos">Tipo de puntos de interés</label>
-<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option><option value="hospitales">Hospitales</option><option value="campus">Campus universitarios</option></select></div>
+<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option><option value="hospitales">Hospitales</option><option value="campus">Campus universitarios</option><option value="penitenciarios">Centros penitenciarios</option><option value="mayores">Residencias y centros de mayores</option></select></div>
 <section class="puntos" id="entidades">
 <h3>Entidades religiosas no católicas</h3>
 <figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-entidades" role="application" aria-label="Mapa de entidades religiosas no católicas en el territorio de la parroquia Nuestra Señora de la Asunción"></div>
@@ -59,10 +59,30 @@
 <h3>Campus universitarios</h3>
 <p class="vacio">No hay ningún campus ni centro universitario en el territorio de esta parroquia.</p>
 </section>
+<section class="puntos" id="penitenciarios">
+<h3>Centros penitenciarios</h3>
+<p class="vacio">No hay ningún centro penitenciario en el territorio de esta parroquia.</p>
+</section>
+<section class="puntos" id="mayores">
+<h3>Residencias y centros de mayores</h3>
+<figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-mayores" role="application" aria-label="Mapa de residencias y centros de mayores en el territorio de la parroquia Nuestra Señora de la Asunción"></div>
+<figcaption>El punto rojo marca la ubicación de la parroquia y los puntos amarillos, la de cada residencia o centro de mayores.</figcaption></figure>
+<p>4 residencias y centros de mayores en el territorio de la parroquia (centro de día: 2, hogar o club: 1, residencia mixta: 1).</p>
+<div class="tabla"><table class="desarrollos">
+<thead><tr><th>Centro</th><th>Tipo</th><th>Plazas</th><th>Naturaleza</th><th>Domicilio</th></tr></thead>
+<tbody>
+<tr><td><strong>CENTRO DE DIA PRADILLO</strong></td><td>Centro de día</td><td class="num">106</td><td>Privada con ánimo de lucro</td><td>Calle Cristo, 5, 28934 Móstoles</td></tr>
+<tr><td><strong>DOMUSVI JARDIN DE LOS MAYORES, CENTRO DE DIA</strong></td><td>Centro de día</td><td class="num">25</td><td>Privada con ánimo de lucro</td><td>Calle de Juan de Ocaña, 11, 28931 Móstoles</td></tr>
+<tr><td><strong>JUAN XXIII CENTRO DE DIA PARA PERSONAS MAYORES</strong></td><td>Hogar o club</td><td class="num">250</td><td>Pública</td><td>Calle de Juan XXIII, 6, 28938 Móstoles</td></tr>
+<tr><td><strong>RESIDENCIA PARA MAYORES JUAN XXIII</strong></td><td>Residencia mixta</td><td class="num">29</td><td>Pública</td><td>Calle de Juan XXIII, 6, 28938 Móstoles</td></tr>
+</tbody></table></div>
+<p class="nota">Fuente: Registro de centros de atención social de la Comunidad de Madrid (datos abiertos), sector «Personas mayores». Situación en el mapa: la del registro o, si falta, Nomecalles (Instituto de Estadística de la Comunidad de Madrid), capa «ssociales», o CartoCiudad (IGN).</p>
+</section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script src="territorio.js"></script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["entidades"] = {"color":"#e66c00","parroquia":"#a50f15","puntos":[{"n":"Iglesia Ciudad de Liberación (Church of the City of Deliverance)","lat":40.319941,"lng":-3.864653},{"n":"Iglesia Cristo Reina Betania","lat":40.324585,"lng":-3.865467},{"n":"Iglesia Evangélica Fuente de Vida en Móstoles","lat":40.318497,"lng":-3.862982},{"n":"Iglesia Evangélica Ministerio Cristo el Arca Internacional","lat":40.325343,"lng":-3.866653},{"n":"Iglesia Evangélica Pentecostal La Senda Antigua","lat":40.324806,"lng":-3.868858},{"n":"Iglesia Evangélica Proclamando el Reino de  Cristo","lat":40.325389,"lng":-3.86795},{"n":"Iglesia Ministerio de Restauración Shalom","lat":40.31917,"lng":-3.860952}]};</script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["centros"] = {"color":"#0b3d91","parroquia":"#a50f15","puntos":[{"n":"BEATO SIMON DE ROJAS","lat":40.326494,"lng":-3.86279},{"n":"INSTITUTO TECNICO DE ESTUDIOS PROFESIONALES-MÓSTOLES","lat":40.319223,"lng":-3.862827},{"n":"LA INMACULADA","lat":40.323133,"lng":-3.860417},{"n":"RODOLFO HALFFTER","lat":40.324345,"lng":-3.861044},{"n":"ROSALIA DE CASTRO","lat":40.319014,"lng":-3.864307}]};</script>
+<script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["mayores"] = {"color":"#ffd000","parroquia":"#a50f15","puntos":[{"n":"CENTRO DE DIA PRADILLO","lat":40.322788,"lng":-3.866768},{"n":"DOMUSVI JARDIN DE LOS MAYORES, CENTRO DE DIA","lat":40.323358,"lng":-3.867659},{"n":"JUAN XXIII CENTRO DE DIA PARA PERSONAS MAYORES / RESIDENCIA PARA MAYORES JUAN XXIII","lat":40.320257,"lng":-3.865547}]};</script>
 <script src="../../../../../assets/mapa-puntos.js?v=dc5b86f2"></script>
 <script>
 (function () {

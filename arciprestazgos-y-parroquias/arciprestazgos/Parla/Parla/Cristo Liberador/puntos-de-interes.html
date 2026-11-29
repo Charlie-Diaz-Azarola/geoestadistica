@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Puntos de interés · Cristo Liberador · Parla · Geoestadística de la Diócesis de Getafe</title>
-<meta name="description" content="Entidades religiosas no católicas, centros educativos, hospitales y campus universitarios en el territorio de la parroquia Cristo Liberador (Parla)">
+<meta name="description" content="Entidades religiosas no católicas, centros educativos, hospitales, campus universitarios, centros penitenciarios y centros de mayores en el territorio de la parroquia Cristo Liberador (Parla)">
 <link rel="stylesheet" href="../../../../../assets/estilo.css?v=acb505ae">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 </head>
@@ -17,7 +17,7 @@
 <h2>Puntos de interés en el territorio parroquial</h2>
 <p>Parroquia Cristo Liberador (Parla) · Arciprestazgo de Parla</p>
 <div class="puntos-selector"><label for="tipo-puntos">Tipo de puntos de interés</label>
-<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option><option value="hospitales">Hospitales</option><option value="campus">Campus universitarios</option></select></div>
+<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option><option value="hospitales">Hospitales</option><option value="campus">Campus universitarios</option><option value="penitenciarios">Centros penitenciarios</option><option value="mayores">Residencias y centros de mayores</option></select></div>
 <section class="puntos" id="entidades">
 <h3>Entidades religiosas no católicas</h3>
 <figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-entidades" role="application" aria-label="Mapa de entidades religiosas no católicas en el territorio de la parroquia Cristo Liberador"></div>
@@ -64,10 +64,30 @@
 <h3>Campus universitarios</h3>
 <p class="vacio">No hay ningún campus ni centro universitario en el territorio de esta parroquia.</p>
 </section>
+<section class="puntos" id="penitenciarios">
+<h3>Centros penitenciarios</h3>
+<p class="vacio">No hay ningún centro penitenciario en el territorio de esta parroquia.</p>
+</section>
+<section class="puntos" id="mayores">
+<h3>Residencias y centros de mayores</h3>
+<figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-mayores" role="application" aria-label="Mapa de residencias y centros de mayores en el territorio de la parroquia Cristo Liberador"></div>
+<figcaption>El punto rojo marca la ubicación de la parroquia y los puntos amarillos, la de cada residencia o centro de mayores.</figcaption></figure>
+<p>4 residencias y centros de mayores en el territorio de la parroquia (centro de día: 2, residencia para personas dependientes: 2).</p>
+<div class="tabla"><table class="desarrollos">
+<thead><tr><th>Centro</th><th>Tipo</th><th>Plazas</th><th>Naturaleza</th><th>Domicilio</th></tr></thead>
+<tbody>
+<tr><td><strong>ILUNION SOCIOSANITARIO PARLA, CENTRO DE DIA (PLAN VELOCIDAD)</strong></td><td>Centro de día</td><td class="num">40</td><td>Privada con ánimo de lucro</td><td>Calle Felipe II, 23, 28980 Parla</td></tr>
+<tr><td><strong>ILUNION SOCIOSANITARIO PARLA, RESIDENCIA DE PERSONAS MAYORES (PLAN VELOCIDAD)</strong></td><td>Residencia para personas dependientes</td><td class="num">180</td><td>Privada con ánimo de lucro</td><td>Calle Felipe II, 23, 28980 Parla</td></tr>
+<tr><td><strong>VITALIA PARLA, CENTRO DE DIA</strong></td><td>Centro de día</td><td class="num">45</td><td>Privada con ánimo de lucro</td><td>Calle Fernando III El Santo, 17, 28980 Parla</td></tr>
+<tr><td><strong>VITALIA PARLA, RESIDENCIA DE PERSONAS MAYORES</strong></td><td>Residencia para personas dependientes</td><td class="num">165</td><td>Privada con ánimo de lucro</td><td>Calle Fernando III El Santo, 17, 28982 Parla</td></tr>
+</tbody></table></div>
+<p class="nota">Fuente: Registro de centros de atención social de la Comunidad de Madrid (datos abiertos), sector «Personas mayores». Situación en el mapa: la del registro o, si falta, Nomecalles (Instituto de Estadística de la Comunidad de Madrid), capa «ssociales», o CartoCiudad (IGN).</p>
+</section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script src="territorio.js"></script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["entidades"] = {"color":"#e66c00","parroquia":"#a50f15","puntos":[{"n":"Iglesia Bautista de Parla (Iglesia Bíblica Bautista de Parla)","lat":40.233551,"lng":-3.767464},{"n":"Iglesia de la Biblia","lat":40.231707,"lng":-3.770621},{"n":"La Iglesia de Jesucristo de los Santos de los Últimos Días","lat":40.236592,"lng":-3.76698}]};</script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["centros"] = {"color":"#0b3d91","parroquia":"#a50f15","puntos":[{"n":"CASA NIDO PIES INQUIETOS","lat":40.232394,"lng":-3.762572},{"n":"CIUDAD DE MERIDA","lat":40.231206,"lng":-3.770481},{"n":"CIUDAD DE PARLA","lat":40.22985,"lng":-3.769807},{"n":"EL OLIVO","lat":40.236481,"lng":-3.761571},{"n":"HUMANEJOS","lat":40.228667,"lng":-3.768971},{"n":"JOBIIE FP","lat":40.234992,"lng":-3.763377},{"n":"LAS AMERICAS","lat":40.235775,"lng":-3.762198},{"n":"LOS ABETOS","lat":40.23384,"lng":-3.764551},{"n":"MARIA MOLINER","lat":40.231551,"lng":-3.763267},{"n":"MIGUEL DELIBES","lat":40.234181,"lng":-3.762039},{"n":"ROSA LUXEMBURGO","lat":40.234978,"lng":-3.766868}]};</script>
+<script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["mayores"] = {"color":"#ffd000","parroquia":"#a50f15","puntos":[{"n":"ILUNION SOCIOSANITARIO PARLA, CENTRO DE DIA (PLAN VELOCIDAD) / ILUNION SOCIOSANITARIO PARLA, RESIDENCIA DE PERSONAS MAYORES (PLAN VELOCIDAD)","lat":40.230551,"lng":-3.761951},{"n":"VITALIA PARLA, CENTRO DE DIA / VITALIA PARLA, RESIDENCIA DE PERSONAS MAYORES","lat":40.23253,"lng":-3.767851}]};</script>
 <script src="../../../../../assets/mapa-puntos.js?v=dc5b86f2"></script>
 <script>
 (function () {

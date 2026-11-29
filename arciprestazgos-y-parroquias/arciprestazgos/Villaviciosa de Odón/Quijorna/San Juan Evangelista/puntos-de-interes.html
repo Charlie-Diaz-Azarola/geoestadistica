@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Puntos de interés · San Juan Evangelista · Quijorna · Geoestadística de la Diócesis de Getafe</title>
-<meta name="description" content="Entidades religiosas no católicas, centros educativos, hospitales y campus universitarios en el territorio de la parroquia San Juan Evangelista (Quijorna)">
+<meta name="description" content="Entidades religiosas no católicas, centros educativos, hospitales, campus universitarios, centros penitenciarios y centros de mayores en el territorio de la parroquia San Juan Evangelista (Quijorna)">
 <link rel="stylesheet" href="../../../../../assets/estilo.css?v=acb505ae">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 </head>
@@ -17,7 +17,7 @@
 <h2>Puntos de interés en el territorio parroquial</h2>
 <p>Parroquia San Juan Evangelista (Quijorna) · Arciprestazgo de Villaviciosa de Odón</p>
 <div class="puntos-selector"><label for="tipo-puntos">Tipo de puntos de interés</label>
-<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option><option value="hospitales">Hospitales</option><option value="campus">Campus universitarios</option></select></div>
+<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option><option value="hospitales">Hospitales</option><option value="campus">Campus universitarios</option><option value="penitenciarios">Centros penitenciarios</option><option value="mayores">Residencias y centros de mayores</option></select></div>
 <section class="puntos" id="entidades">
 <h3>Entidades religiosas no católicas</h3>
 <p class="vacio">No hay ninguna entidad religiosa no católica en el territorio de esta parroquia.</p>
@@ -45,9 +45,27 @@
 <h3>Campus universitarios</h3>
 <p class="vacio">No hay ningún campus ni centro universitario en el territorio de esta parroquia.</p>
 </section>
+<section class="puntos" id="penitenciarios">
+<h3>Centros penitenciarios</h3>
+<p class="vacio">No hay ningún centro penitenciario en el territorio de esta parroquia.</p>
+</section>
+<section class="puntos" id="mayores">
+<h3>Residencias y centros de mayores</h3>
+<figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-mayores" role="application" aria-label="Mapa de residencias y centros de mayores en el territorio de la parroquia San Juan Evangelista"></div>
+<figcaption>El punto rojo marca la ubicación de la parroquia y los puntos amarillos, la de cada residencia o centro de mayores.</figcaption></figure>
+<p>2 residencias y centros de mayores en el territorio de la parroquia (hogar o club: 1, residencia para personas dependientes: 1).</p>
+<div class="tabla"><table class="desarrollos">
+<thead><tr><th>Centro</th><th>Tipo</th><th>Plazas</th><th>Naturaleza</th><th>Domicilio</th></tr></thead>
+<tbody>
+<tr><td><strong>DOMUSVI QUIJORNA , RESIDENCIAS DE PERSONAS MAYORES</strong></td><td>Residencia para personas dependientes</td><td class="num">110</td><td>Privada con ánimo de lucro</td><td>Calle Camino de la Charneca, 25, 28693 Quijorna</td></tr>
+<tr><td><strong>HOGAR-CLUB MUNICIPAL DE PERSONAS MAYORES DE QUIJORNA, EULALIA SERRANO</strong></td><td>Hogar o club</td><td class="num">50</td><td>Pública</td><td>Plaza del Doctor Santos Muñoz Burón, 5, 28693 Quijorna</td></tr>
+</tbody></table></div>
+<p class="nota">Fuente: Registro de centros de atención social de la Comunidad de Madrid (datos abiertos), sector «Personas mayores». Situación en el mapa: la del registro o, si falta, Nomecalles (Instituto de Estadística de la Comunidad de Madrid), capa «ssociales», o CartoCiudad (IGN).</p>
+</section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script src="territorio.js"></script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["centros"] = {"color":"#0b3d91","parroquia":"#a50f15","puntos":[{"n":"EL JARDIN DE LOS SUEÑOS","lat":40.427512,"lng":-4.058004},{"n":"PRINCIPES DE ASTURIAS","lat":40.430537,"lng":-4.057273},{"n":"QUIJORNA","lat":40.426185,"lng":-4.057276},{"n":"QUIJORNA","lat":40.426556,"lng":-4.05714}]};</script>
+<script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["mayores"] = {"color":"#ffd000","parroquia":"#a50f15","puntos":[{"n":"DOMUSVI QUIJORNA , RESIDENCIAS DE PERSONAS MAYORES","lat":40.433266,"lng":-4.056373},{"n":"HOGAR-CLUB MUNICIPAL DE PERSONAS MAYORES DE QUIJORNA, EULALIA SERRANO","lat":40.42773,"lng":-4.057819}]};</script>
 <script src="../../../../../assets/mapa-puntos.js?v=dc5b86f2"></script>
 <script>
 (function () {

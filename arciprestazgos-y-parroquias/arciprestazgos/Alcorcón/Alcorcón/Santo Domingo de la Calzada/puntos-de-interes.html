@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Puntos de interés · Santo Domingo de la Calzada · Alcorcón · Geoestadística de la Diócesis de Getafe</title>
-<meta name="description" content="Entidades religiosas no católicas, centros educativos, hospitales y campus universitarios en el territorio de la parroquia Santo Domingo de la Calzada (Alcorcón)">
+<meta name="description" content="Entidades religiosas no católicas, centros educativos, hospitales, campus universitarios, centros penitenciarios y centros de mayores en el territorio de la parroquia Santo Domingo de la Calzada (Alcorcón)">
 <link rel="stylesheet" href="../../../../../assets/estilo.css?v=acb505ae">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 </head>
@@ -17,7 +17,7 @@
 <h2>Puntos de interés en el territorio parroquial</h2>
 <p>Parroquia Santo Domingo de la Calzada (Alcorcón) · Arciprestazgo de Alcorcón</p>
 <div class="puntos-selector"><label for="tipo-puntos">Tipo de puntos de interés</label>
-<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option><option value="hospitales">Hospitales</option><option value="campus">Campus universitarios</option></select></div>
+<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option><option value="hospitales">Hospitales</option><option value="campus">Campus universitarios</option><option value="penitenciarios">Centros penitenciarios</option><option value="mayores">Residencias y centros de mayores</option></select></div>
 <section class="puntos" id="entidades">
 <h3>Entidades religiosas no católicas</h3>
 <p class="vacio">No hay ninguna entidad religiosa no católica en el territorio de esta parroquia.</p>
@@ -61,9 +61,29 @@
 <h3>Campus universitarios</h3>
 <p class="vacio">No hay ningún campus ni centro universitario en el territorio de esta parroquia.</p>
 </section>
+<section class="puntos" id="penitenciarios">
+<h3>Centros penitenciarios</h3>
+<p class="vacio">No hay ningún centro penitenciario en el territorio de esta parroquia.</p>
+</section>
+<section class="puntos" id="mayores">
+<h3>Residencias y centros de mayores</h3>
+<figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-mayores" role="application" aria-label="Mapa de residencias y centros de mayores en el territorio de la parroquia Santo Domingo de la Calzada"></div>
+<figcaption>El punto rojo marca la ubicación de la parroquia y los puntos amarillos, la de cada residencia o centro de mayores.</figcaption></figure>
+<p>4 residencias y centros de mayores en el territorio de la parroquia (centro de día: 2, residencia para personas dependientes: 2).</p>
+<div class="tabla"><table class="desarrollos">
+<thead><tr><th>Centro</th><th>Tipo</th><th>Plazas</th><th>Naturaleza</th><th>Domicilio</th></tr></thead>
+<tbody>
+<tr><td><strong>ALCORCON, CENTRO DE DIA</strong></td><td>Centro de día</td><td class="num">55</td><td>Pública</td><td>Avda de Esteban Márquez, 2, 28922 Alcorcón</td></tr>
+<tr><td><strong>ALCORCON, RESIDENCIA DE PERSONAS MAYORES</strong></td><td>Residencia para personas dependientes</td><td class="num">208</td><td>Pública</td><td>Avda de Esteban Márquez, S/N, 28922 Alcorcón</td></tr>
+<tr><td><strong>AMAVIR ALCORCON, CENTRO DE DIA  (PLAN VELOCIDAD)</strong></td><td>Centro de día</td><td class="num">40</td><td>Privada con ánimo de lucro</td><td>Calle Gabriela Mistral, 4, 28922 Alcorcón</td></tr>
+<tr><td><strong>AMAVIR ALCORCON, RESIDENCIA DE PERSONAS MAYORES (PLAN VELOCIDAD)</strong></td><td>Residencia para personas dependientes</td><td class="num">180</td><td>Privada con ánimo de lucro</td><td>Calle Gabriela Mistral, 4, 28922 Alcorcón</td></tr>
+</tbody></table></div>
+<p class="nota">Fuente: Registro de centros de atención social de la Comunidad de Madrid (datos abiertos), sector «Personas mayores». Situación en el mapa: la del registro o, si falta, Nomecalles (Instituto de Estadística de la Comunidad de Madrid), capa «ssociales», o CartoCiudad (IGN).</p>
+</section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script src="territorio.js"></script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["centros"] = {"color":"#0b3d91","parroquia":"#a50f15","puntos":[{"n":"ADIVINANZAS","lat":40.341395,"lng":-3.835818},{"n":"ALKOR","lat":40.342724,"lng":-3.838872},{"n":"AMANECER","lat":40.342661,"lng":-3.838812},{"n":"BLAS DE OTERO / FERNANDO DE LOS RIOS","lat":40.34122,"lng":-3.831365},{"n":"CARMEN CONDE","lat":40.341606,"lng":-3.832747},{"n":"CLAUDIO SANCHEZ ALBORNOZ","lat":40.343349,"lng":-3.834688},{"n":"COLEGIO SEI RIHONDO","lat":40.344608,"lng":-3.836281},{"n":"EL PINAR","lat":40.3398,"lng":-3.82446},{"n":"FUENTE DEL PALOMAR","lat":40.335619,"lng":-3.830979},{"n":"GALILEO GALILEI","lat":40.339956,"lng":-3.839155},{"n":"LA ARBOLEDA","lat":40.341643,"lng":-3.83263},{"n":"LOS PINOS AYELEM","lat":40.339338,"lng":-3.834909},{"n":"LOS PINOS DE MAEVE","lat":40.338733,"lng":-3.828874},{"n":"MAGO DE OZ","lat":40.336986,"lng":-3.840002},{"n":"MIGUEL HERNANDEZ","lat":40.338573,"lng":-3.824751},{"n":"NANAS","lat":40.337841,"lng":-3.825025},{"n":"PAPIS","lat":40.339035,"lng":-3.828148},{"n":"PRADO DE SANTO DOMINGO","lat":40.340403,"lng":-3.840857},{"n":"SEVERO OCHOA","lat":40.339349,"lng":-3.838336}]};</script>
+<script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["mayores"] = {"color":"#ffd000","parroquia":"#a50f15","puntos":[{"n":"ALCORCON, CENTRO DE DIA","lat":40.340368,"lng":-3.841904},{"n":"ALCORCON, RESIDENCIA DE PERSONAS MAYORES","lat":40.340547,"lng":-3.842142},{"n":"AMAVIR ALCORCON, CENTRO DE DIA  (PLAN VELOCIDAD) / AMAVIR ALCORCON, RESIDENCIA DE PERSONAS MAYORES (PLAN VELOCIDAD)","lat":40.335496,"lng":-3.82801}]};</script>
 <script src="../../../../../assets/mapa-puntos.js?v=dc5b86f2"></script>
 <script>
 (function () {

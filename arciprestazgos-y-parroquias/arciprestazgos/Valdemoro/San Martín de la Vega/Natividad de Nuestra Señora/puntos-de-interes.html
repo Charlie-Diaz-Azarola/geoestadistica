@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Puntos de interés · Natividad de Nuestra Señora · San Martín de la Vega · Geoestadística de la Diócesis de Getafe</title>
-<meta name="description" content="Entidades religiosas no católicas, centros educativos, hospitales y campus universitarios en el territorio de la parroquia Natividad de Nuestra Señora (San Martín de la Vega)">
+<meta name="description" content="Entidades religiosas no católicas, centros educativos, hospitales, campus universitarios, centros penitenciarios y centros de mayores en el territorio de la parroquia Natividad de Nuestra Señora (San Martín de la Vega)">
 <link rel="stylesheet" href="../../../../../assets/estilo.css?v=acb505ae">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 </head>
@@ -17,7 +17,7 @@
 <h2>Puntos de interés en el territorio parroquial</h2>
 <p>Parroquia Natividad de Nuestra Señora (San Martín de la Vega) · Arciprestazgo de Valdemoro</p>
 <div class="puntos-selector"><label for="tipo-puntos">Tipo de puntos de interés</label>
-<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option><option value="hospitales">Hospitales</option><option value="campus">Campus universitarios</option></select></div>
+<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option><option value="hospitales">Hospitales</option><option value="campus">Campus universitarios</option><option value="penitenciarios">Centros penitenciarios</option><option value="mayores">Residencias y centros de mayores</option></select></div>
 <section class="puntos" id="entidades">
 <h3>Entidades religiosas no católicas</h3>
 <figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-entidades" role="application" aria-label="Mapa de entidades religiosas no católicas en el territorio de la parroquia Natividad de Nuestra Señora"></div>
@@ -78,10 +78,31 @@
 <h3>Campus universitarios</h3>
 <p class="vacio">No hay ningún campus ni centro universitario en el territorio de esta parroquia.</p>
 </section>
+<section class="puntos" id="penitenciarios">
+<h3>Centros penitenciarios</h3>
+<p class="vacio">No hay ningún centro penitenciario en el territorio de esta parroquia.</p>
+</section>
+<section class="puntos" id="mayores">
+<h3>Residencias y centros de mayores</h3>
+<figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-mayores" role="application" aria-label="Mapa de residencias y centros de mayores en el territorio de la parroquia Natividad de Nuestra Señora"></div>
+<figcaption>El punto rojo marca la ubicación de la parroquia y los puntos amarillos, la de cada residencia o centro de mayores.</figcaption></figure>
+<p>5 residencias y centros de mayores en el territorio de la parroquia (residencia para personas dependientes: 3, centro de día: 1, hogar o club: 1).</p>
+<div class="tabla"><table class="desarrollos">
+<thead><tr><th>Centro</th><th>Tipo</th><th>Plazas</th><th>Naturaleza</th><th>Domicilio</th></tr></thead>
+<tbody>
+<tr><td><strong>CENTRO DE DIA SAN MARCOS ACQUA</strong></td><td>Centro de día</td><td class="num">15</td><td>Privada con ánimo de lucro</td><td>Calle de Pablo Iglesias, 3, 28330 San Martín de la Vega</td></tr>
+<tr><td><strong>CENTRO MUNICIPAL DE PERSONAS MAYORES DE SAN MARTIN DE LA VEGA</strong></td><td>Hogar o club</td><td class="num">150</td><td>Pública</td><td>Calle del Mediodía, 7, 28330 San Martín de la Vega</td></tr>
+<tr><td><strong>RESIDENCIA DE PERSONAS MAYORES SAN MARCOS ACQUA</strong></td><td>Residencia para personas dependientes</td><td class="num">84</td><td>Privada con ánimo de lucro</td><td>Calle de Pablo Iglesias, 3, 28330 San Martín de la Vega</td></tr>
+<tr><td><strong>RESIDENCIA DE PERSONAS MAYORES SAN MARCOS ELITE</strong></td><td>Residencia para personas dependientes</td><td class="num">31</td><td>Privada con ánimo de lucro</td><td>Cmno de Valdemoro, 12, 28330 San Martín de la Vega</td></tr>
+<tr><td><strong>SAN MARCOS, RESIDENCIA DE PERSONAS MAYORES</strong></td><td>Residencia para personas dependientes</td><td class="num">85</td><td>Privada con ánimo de lucro</td><td>Calle de Rodrigo de Triana, 23, 28330 San Martín de la Vega</td></tr>
+</tbody></table></div>
+<p class="nota">Fuente: Registro de centros de atención social de la Comunidad de Madrid (datos abiertos), sector «Personas mayores». Situación en el mapa: la del registro o, si falta, Nomecalles (Instituto de Estadística de la Comunidad de Madrid), capa «ssociales», o CartoCiudad (IGN).</p>
+</section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script src="territorio.js"></script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["entidades"] = {"color":"#e66c00","parroquia":"#a50f15","puntos":[{"n":"Comunidad Cristiana Ágape Madrid","lat":40.207499,"lng":-3.572567},{"n":"Comunidad musulman El Kheir de San Martín de la Vega (Madrid)","lat":40.205384,"lng":-3.581956},{"n":"Comunidad Musulmana Okba de San Martín de la Vega","lat":40.207769,"lng":-3.575342},{"n":"Iglesia Cuerpo de Cristo","lat":40.209733,"lng":-3.570972},{"n":"Iglesia del Evangelio Cuadrangular","lat":40.211772,"lng":-3.574184},{"n":"Iglesia Gnóstica (Madrid - San Martín de la Vega)","lat":40.23557,"lng":-3.531657},{"n":"Parroquia Ortodoxa Rumana Santa Eulalia de Mérida","lat":40.206194,"lng":-3.570998}]};</script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["centros"] = {"color":"#0b3d91","parroquia":"#a50f15","puntos":[{"n":"ANSELMO LORENZO","lat":40.214914,"lng":-3.566636},{"n":"BAMBI","lat":40.213797,"lng":-3.573889},{"n":"CLARA CAMPOAMOR","lat":40.205357,"lng":-3.582654},{"n":"COLEGIO VEGASUR","lat":40.21188,"lng":-3.582533},{"n":"ESTE-2, SAN MARTIN DE LA VEGA / LOS PICAPIEDRA","lat":40.207629,"lng":-3.578772},{"n":"FANTASIA","lat":40.206349,"lng":-3.577128},{"n":"GENERAL IZQUIERDO","lat":40.276706,"lng":-3.590676},{"n":"JORGE GUILLEN","lat":40.211578,"lng":-3.581732},{"n":"LA CASITA ENCANTADA","lat":40.208267,"lng":-3.579095},{"n":"LA CIGÜEÑA","lat":40.208106,"lng":-3.577002},{"n":"LOS CERROS CHICOS","lat":40.217469,"lng":-3.587435},{"n":"SAN MARCOS","lat":40.213346,"lng":-3.568585},{"n":"SAN MARTIN DE LA VEGA","lat":40.21122,"lng":-3.574055}]};</script>
+<script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["mayores"] = {"color":"#ffd000","parroquia":"#a50f15","puntos":[{"n":"CENTRO DE DIA SAN MARCOS ACQUA / RESIDENCIA DE PERSONAS MAYORES SAN MARCOS ACQUA","lat":40.206481,"lng":-3.581206},{"n":"CENTRO MUNICIPAL DE PERSONAS MAYORES DE SAN MARTIN DE LA VEGA","lat":40.20719,"lng":-3.569062},{"n":"RESIDENCIA DE PERSONAS MAYORES SAN MARCOS ELITE","lat":40.20621,"lng":-3.581427},{"n":"SAN MARCOS, RESIDENCIA DE PERSONAS MAYORES","lat":40.20958,"lng":-3.577719}]};</script>
 <script src="../../../../../assets/mapa-puntos.js?v=dc5b86f2"></script>
 <script>
 (function () {

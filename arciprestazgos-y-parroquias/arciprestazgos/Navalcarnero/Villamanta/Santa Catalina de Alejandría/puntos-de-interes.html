@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Puntos de interés · Santa Catalina de Alejandría · Villamanta · Geoestadística de la Diócesis de Getafe</title>
-<meta name="description" content="Entidades religiosas no católicas, centros educativos, hospitales y campus universitarios en el territorio de la parroquia Santa Catalina de Alejandría (Villamanta)">
+<meta name="description" content="Entidades religiosas no católicas, centros educativos, hospitales, campus universitarios, centros penitenciarios y centros de mayores en el territorio de la parroquia Santa Catalina de Alejandría (Villamanta)">
 <link rel="stylesheet" href="../../../../../assets/estilo.css?v=acb505ae">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 </head>
@@ -17,7 +17,7 @@
 <h2>Puntos de interés en el territorio parroquial</h2>
 <p>Parroquia Santa Catalina de Alejandría (Villamanta) · Arciprestazgo de Navalcarnero</p>
 <div class="puntos-selector"><label for="tipo-puntos">Tipo de puntos de interés</label>
-<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option><option value="hospitales">Hospitales</option><option value="campus">Campus universitarios</option></select></div>
+<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option><option value="hospitales">Hospitales</option><option value="campus">Campus universitarios</option><option value="penitenciarios">Centros penitenciarios</option><option value="mayores">Residencias y centros de mayores</option></select></div>
 <section class="puntos" id="entidades">
 <h3>Entidades religiosas no católicas</h3>
 <figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-entidades" role="application" aria-label="Mapa de entidades religiosas no católicas en el territorio de la parroquia Santa Catalina de Alejandría"></div>
@@ -54,10 +54,30 @@
 <h3>Campus universitarios</h3>
 <p class="vacio">No hay ningún campus ni centro universitario en el territorio de esta parroquia.</p>
 </section>
+<section class="puntos" id="penitenciarios">
+<h3>Centros penitenciarios</h3>
+<p class="vacio">No hay ningún centro penitenciario en el territorio de esta parroquia.</p>
+</section>
+<section class="puntos" id="mayores">
+<h3>Residencias y centros de mayores</h3>
+<figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-mayores" role="application" aria-label="Mapa de residencias y centros de mayores en el territorio de la parroquia Santa Catalina de Alejandría"></div>
+<figcaption>El punto rojo marca la ubicación de la parroquia y los puntos amarillos, la de cada residencia o centro de mayores.</figcaption></figure>
+<p>4 residencias y centros de mayores en el territorio de la parroquia (residencia para personas dependientes: 4).</p>
+<div class="tabla"><table class="desarrollos">
+<thead><tr><th>Centro</th><th>Tipo</th><th>Plazas</th><th>Naturaleza</th><th>Domicilio</th></tr></thead>
+<tbody>
+<tr><td><strong>CASAVERDE VILLAMANTA, RESIDENCIA DE PERSONAS MAYORES</strong></td><td>Residencia para personas dependientes</td><td class="num">79</td><td>Privada con ánimo de lucro</td><td>Ctra M-507 (Navalcarnero), 9,3, 28610 Villamanta</td></tr>
+<tr><td><strong>LA PAZ, RESIDENCIA PERSONAS MAYORES</strong></td><td>Residencia para personas dependientes</td><td class="num">54</td><td>Privada con ánimo de lucro</td><td>Cmno Aldea del Fresno, 1, 28610 Villamanta</td></tr>
+<tr><td><strong>VILLA VICTORIA, RESIDENCIA DE PERSONAS MAYORES</strong></td><td>Residencia para personas dependientes</td><td class="num">19</td><td>Privada con ánimo de lucro</td><td>Paseo de la Estación, 6, 28610 Villamanta</td></tr>
+<tr><td><strong>VIRGEN DEL SOCORRO, RESIDENCIA DE PERSONAS MAYORES</strong></td><td>Residencia para personas dependientes</td><td class="num">98</td><td>Privada con ánimo de lucro</td><td>Avda de la Libertad, 2, 28610 Villamanta</td></tr>
+</tbody></table></div>
+<p class="nota">Fuente: Registro de centros de atención social de la Comunidad de Madrid (datos abiertos), sector «Personas mayores». Situación en el mapa: la del registro o, si falta, Nomecalles (Instituto de Estadística de la Comunidad de Madrid), capa «ssociales», o CartoCiudad (IGN).</p>
+</section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script src="territorio.js"></script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["entidades"] = {"color":"#e66c00","parroquia":"#a50f15","puntos":[{"n":"Comunidad Islámica de Villamanta (Madrid)","lat":40.299113,"lng":-4.109129},{"n":"Iglesia de Dios Universal en España","lat":40.300627,"lng":-4.107292}]};</script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["centros"] = {"color":"#0b3d91","parroquia":"#a50f15","puntos":[{"n":"LA ESTACION","lat":40.297141,"lng":-4.112009},{"n":"SAN DAMASO","lat":40.296587,"lng":-4.108717}]};</script>
+<script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["mayores"] = {"color":"#ffd000","parroquia":"#a50f15","puntos":[{"n":"CASAVERDE VILLAMANTA, RESIDENCIA DE PERSONAS MAYORES","lat":40.298699,"lng":-4.121365},{"n":"LA PAZ, RESIDENCIA PERSONAS MAYORES","lat":40.297857,"lng":-4.119998},{"n":"VILLA VICTORIA, RESIDENCIA DE PERSONAS MAYORES","lat":40.29752,"lng":-4.111921},{"n":"VIRGEN DEL SOCORRO, RESIDENCIA DE PERSONAS MAYORES","lat":40.298757,"lng":-4.105964}]};</script>
 <script src="../../../../../assets/mapa-puntos.js?v=dc5b86f2"></script>
 <script>
 (function () {

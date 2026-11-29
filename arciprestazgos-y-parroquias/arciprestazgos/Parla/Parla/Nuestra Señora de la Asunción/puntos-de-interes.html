@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Puntos de interés · Nuestra Señora de la Asunción · Parla · Geoestadística de la Diócesis de Getafe</title>
-<meta name="description" content="Entidades religiosas no católicas, centros educativos, hospitales y campus universitarios en el territorio de la parroquia Nuestra Señora de la Asunción (Parla)">
+<meta name="description" content="Entidades religiosas no católicas, centros educativos, hospitales, campus universitarios, centros penitenciarios y centros de mayores en el territorio de la parroquia Nuestra Señora de la Asunción (Parla)">
 <link rel="stylesheet" href="../../../../../assets/estilo.css?v=acb505ae">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 </head>
@@ -17,7 +17,7 @@
 <h2>Puntos de interés en el territorio parroquial</h2>
 <p>Parroquia Nuestra Señora de la Asunción (Parla) · Arciprestazgo de Parla</p>
 <div class="puntos-selector"><label for="tipo-puntos">Tipo de puntos de interés</label>
-<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option><option value="hospitales">Hospitales</option><option value="campus">Campus universitarios</option></select></div>
+<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option><option value="hospitales">Hospitales</option><option value="campus">Campus universitarios</option><option value="penitenciarios">Centros penitenciarios</option><option value="mayores">Residencias y centros de mayores</option></select></div>
 <section class="puntos" id="entidades">
 <h3>Entidades religiosas no católicas</h3>
 <figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-entidades" role="application" aria-label="Mapa de entidades religiosas no católicas en el territorio de la parroquia Nuestra Señora de la Asunción"></div>
@@ -74,10 +74,31 @@
 <h3>Campus universitarios</h3>
 <p class="vacio">No hay ningún campus ni centro universitario en el territorio de esta parroquia.</p>
 </section>
+<section class="puntos" id="penitenciarios">
+<h3>Centros penitenciarios</h3>
+<p class="vacio">No hay ningún centro penitenciario en el territorio de esta parroquia.</p>
+</section>
+<section class="puntos" id="mayores">
+<h3>Residencias y centros de mayores</h3>
+<figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-mayores" role="application" aria-label="Mapa de residencias y centros de mayores en el territorio de la parroquia Nuestra Señora de la Asunción"></div>
+<figcaption>El punto rojo marca la ubicación de la parroquia y los puntos amarillos, la de cada residencia o centro de mayores.</figcaption></figure>
+<p>5 residencias y centros de mayores en el territorio de la parroquia (centro de día: 2, residencia para personas dependientes: 2, hogar o club: 1).</p>
+<div class="tabla"><table class="desarrollos">
+<thead><tr><th>Centro</th><th>Tipo</th><th>Plazas</th><th>Naturaleza</th><th>Domicilio</th></tr></thead>
+<tbody>
+<tr><td><strong>AENMA, CENTRO DE DIA TERAPEUTICO</strong></td><td>Centro de día</td><td class="num">48</td><td>Privada sin ánimo de lucro</td><td>Calle Jericó, 24, 28981 Parla</td></tr>
+<tr><td><strong>LA ERMITA 5, RESIDENCIA PERSONAS MAYORES</strong></td><td>Residencia para personas dependientes</td><td class="num">30</td><td>Privada con ánimo de lucro</td><td>Calle Orquídea, 5, 28980 Parla</td></tr>
+<tr><td><strong>NUESTRA SEÑORA DE LA SOLEDAD (PARLA), CENTRO DE DIA</strong></td><td>Centro de día</td><td class="num">30</td><td>Privada sin ánimo de lucro</td><td>Calle Gladiolo, 1, 28981 Parla</td></tr>
+<tr><td><strong>NUESTRA SEÑORA DE LA SOLEDAD (PARLA), RESIDENCIA DE PERSONAS MAYORES</strong></td><td>Residencia para personas dependientes</td><td class="num">54</td><td>Privada sin ánimo de lucro</td><td>Calle Gladiolo, 1, 28981 Parla</td></tr>
+<tr><td><strong>PARLA, CENTRO DE MAYORES</strong></td><td>Hogar o club</td><td class="num">348</td><td>Pública</td><td>Calle Humanes, 27, 28981 Parla</td></tr>
+</tbody></table></div>
+<p class="nota">Fuente: Registro de centros de atención social de la Comunidad de Madrid (datos abiertos), sector «Personas mayores». Situación en el mapa: la del registro o, si falta, Nomecalles (Instituto de Estadística de la Comunidad de Madrid), capa «ssociales», o CartoCiudad (IGN).</p>
+</section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script src="territorio.js"></script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["entidades"] = {"color":"#e66c00","parroquia":"#a50f15","puntos":[{"n":"Asociación Religiosa Taoísta","lat":40.237053,"lng":-3.769269},{"n":"Centro Fuente de Vida Torre Fuerte de Parla","lat":40.228692,"lng":-3.780927},{"n":"Comunidad Musulmana de Parla, Mezquita Attauba / Iglesia Evangélica Apostólica del Nombre de Jesús (IEANJ - Parla)","lat":40.229309,"lng":-3.780196},{"n":"Iglesia Evangélica Centro Cristiano La Verdad","lat":40.231333,"lng":-3.779027},{"n":"Iglesia Evangélica Pentecostal Comademat - España","lat":40.236716,"lng":-3.769636},{"n":"Mezquita Al Huda de Parla","lat":40.2389,"lng":-3.769566},{"n":"Movimiento Misionero Mundial - Parla (M.M.M.)","lat":40.239863,"lng":-3.773785},{"n":"Parroquia Ortodoxa Rumana Santa Anastasia Romana - Parla (Parohia Sfanta Anastasia Romana)","lat":40.239302,"lng":-3.778059},{"n":"Salón del Reino de los Testigos Cristianos de Jehová","lat":40.23556,"lng":-3.780099}]};</script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["centros"] = {"color":"#0b3d91","parroquia":"#a50f15","puntos":[{"n":"ANTONIO MACHADO","lat":40.23551,"lng":-3.776196},{"n":"EL CUENTACUENTOS","lat":40.238241,"lng":-3.778825},{"n":"LA PALOMA","lat":40.239815,"lng":-3.775093},{"n":"PIKABU","lat":40.238265,"lng":-3.779131},{"n":"RAMON Y CAJAL","lat":40.237786,"lng":-3.775399}]};</script>
+<script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["mayores"] = {"color":"#ffd000","parroquia":"#a50f15","puntos":[{"n":"AENMA, CENTRO DE DIA TERAPEUTICO","lat":40.237188,"lng":-3.777308},{"n":"LA ERMITA 5, RESIDENCIA PERSONAS MAYORES","lat":40.234211,"lng":-3.773748},{"n":"NUESTRA SEÑORA DE LA SOLEDAD (PARLA), CENTRO DE DIA / NUESTRA SEÑORA DE LA SOLEDAD (PARLA), RESIDENCIA DE PERSONAS MAYORES","lat":40.233573,"lng":-3.777561},{"n":"PARLA, CENTRO DE MAYORES","lat":40.236857,"lng":-3.772802}]};</script>
 <script src="../../../../../assets/mapa-puntos.js?v=dc5b86f2"></script>
 <script>
 (function () {

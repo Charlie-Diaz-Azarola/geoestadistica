@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Puntos de interés · Espíritu Santo · Aranjuez · Geoestadística de la Diócesis de Getafe</title>
-<meta name="description" content="Entidades religiosas no católicas, centros educativos, hospitales y campus universitarios en el territorio de la parroquia Espíritu Santo (Aranjuez)">
+<meta name="description" content="Entidades religiosas no católicas, centros educativos, hospitales, campus universitarios, centros penitenciarios y centros de mayores en el territorio de la parroquia Espíritu Santo (Aranjuez)">
 <link rel="stylesheet" href="../../../../../assets/estilo.css?v=acb505ae">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 </head>
@@ -17,7 +17,7 @@
 <h2>Puntos de interés en el territorio parroquial</h2>
 <p>Parroquia Espíritu Santo (Aranjuez) · Arciprestazgo de Aranjuez</p>
 <div class="puntos-selector"><label for="tipo-puntos">Tipo de puntos de interés</label>
-<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option><option value="hospitales">Hospitales</option><option value="campus">Campus universitarios</option></select></div>
+<select id="tipo-puntos"><option value="entidades">Entidades religiosas no católicas</option><option value="centros">Centros educativos</option><option value="hospitales">Hospitales</option><option value="campus">Campus universitarios</option><option value="penitenciarios">Centros penitenciarios</option><option value="mayores">Residencias y centros de mayores</option></select></div>
 <section class="puntos" id="entidades">
 <h3>Entidades religiosas no católicas</h3>
 <figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-entidades" role="application" aria-label="Mapa de entidades religiosas no católicas en el territorio de la parroquia Espíritu Santo"></div>
@@ -66,11 +66,39 @@
 </tbody></table></div>
 <p class="nota">Fuente: capa «campus» de Nomecalles (Instituto de Estadística de la Comunidad de Madrid), que da también su situación en el mapa; aulas del Centro Asociado UNED Madrid Sur, según la web de la UNED, situadas con CartoCiudad (IGN) o con el registro de centros educativos de la Comunidad de Madrid; Centro Universitario de la Guardia Civil, según su web, situado con OpenStreetMap.</p>
 </section>
+<section class="puntos" id="penitenciarios">
+<h3>Centros penitenciarios</h3>
+<figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-penitenciarios" role="application" aria-label="Mapa de centros penitenciarios en el territorio de la parroquia Espíritu Santo"></div>
+<figcaption>El punto rojo marca la ubicación de la parroquia y los puntos cian, la de cada centro penitenciario.</figcaption></figure>
+<p>1 centro penitenciario en el territorio de la parroquia.</p>
+<div class="tabla"><table class="desarrollos">
+<thead><tr><th>Centro</th><th>Tipo</th><th>Domicilio</th></tr></thead>
+<tbody>
+<tr><td><strong>Centro Penitenciario Madrid VI</strong></td><td>Centro penitenciario</td><td>Carretera Nacional 400 Madrid-Toledo, km 28, 28300 Aranjuez</td></tr>
+</tbody></table></div>
+<p class="nota">Fuente: Secretaría General de Instituciones Penitenciarias, «Guía de medios de transporte a los centros penitenciarios». Situación en el mapa: Nomecalles (Instituto de Estadística de la Comunidad de Madrid), capa «carcel».</p>
+</section>
+<section class="puntos" id="mayores">
+<h3>Residencias y centros de mayores</h3>
+<figure class="puntos-mapa"><div class="mapa-puntos" id="mapa-mayores" role="application" aria-label="Mapa de residencias y centros de mayores en el territorio de la parroquia Espíritu Santo"></div>
+<figcaption>El punto rojo marca la ubicación de la parroquia y los puntos amarillos, la de cada residencia o centro de mayores.</figcaption></figure>
+<p>3 residencias y centros de mayores en el territorio de la parroquia (centro de día: 1, hogar o club: 1, residencia para personas dependientes: 1).</p>
+<div class="tabla"><table class="desarrollos">
+<thead><tr><th>Centro</th><th>Tipo</th><th>Plazas</th><th>Naturaleza</th><th>Domicilio</th></tr></thead>
+<tbody>
+<tr><td><strong>Centro Social Las Aves</strong></td><td>Hogar o club</td><td class="num">50</td><td>Pública</td><td>Calle Zorzales, 17, 28300 Aranjuez</td></tr>
+<tr><td><strong>DOMUSVI REAL DELEITE, CENTRO DE DIA</strong></td><td>Centro de día</td><td class="num">16</td><td>Privada con ánimo de lucro</td><td>Paseo de Deleite, 3, 28300 Aranjuez</td></tr>
+<tr><td><strong>DOMUSVI REAL DELEITE, RESIDENCIA DE PERSONAS MAYORES</strong></td><td>Residencia para personas dependientes</td><td class="num">268</td><td>Privada con ánimo de lucro</td><td>Paseo de Deleite, 3, 28300 Aranjuez</td></tr>
+</tbody></table></div>
+<p class="nota">Fuente: Registro de centros de atención social de la Comunidad de Madrid (datos abiertos), sector «Personas mayores». Situación en el mapa: la del registro o, si falta, Nomecalles (Instituto de Estadística de la Comunidad de Madrid), capa «ssociales», o CartoCiudad (IGN).</p>
+</section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script src="territorio.js"></script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["entidades"] = {"color":"#e66c00","parroquia":"#a50f15","puntos":[{"n":"Iglesia Cuadrangular Vida Nueva Aranjuez","lat":40.026809,"lng":-3.618092},{"n":"Nueva Vida Aranjuez","lat":40.020426,"lng":-3.611661}]};</script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["centros"] = {"color":"#0b3d91","parroquia":"#a50f15","puntos":[{"n":"DOMENICO SCARLATTI","lat":40.029606,"lng":-3.609307},{"n":"DULCE CHACON","lat":39.954123,"lng":-3.703126},{"n":"EL REGAJAL","lat":40.021978,"lng":-3.6222},{"n":"JOSE LUIS SAMPEDRO","lat":40.027722,"lng":-3.616358},{"n":"LOYOLA","lat":40.027993,"lng":-3.609445},{"n":"MIS PRIMEROS PASOS","lat":40.026217,"lng":-3.618137},{"n":"PRINCIPE DE ASTURIAS","lat":40.029661,"lng":-3.610832},{"n":"SAN FERNANDO","lat":40.030558,"lng":-3.611566},{"n":"SANTA TERESA DE JESUS","lat":40.027546,"lng":-3.615465}]};</script>
 <script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["campus"] = {"color":"#555555","parroquia":"#a50f15","puntos":[{"n":"Campus URJC (Aranjuez)","lat":40.030983,"lng":-3.607255}]};</script>
+<script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["penitenciarios"] = {"color":"#00b8d4","parroquia":"#a50f15","puntos":[{"n":"Centro Penitenciario Madrid VI","lat":39.953307,"lng":-3.702497}]};</script>
+<script>window.PUNTOS = window.PUNTOS || {}; window.PUNTOS["mayores"] = {"color":"#ffd000","parroquia":"#a50f15","puntos":[{"n":"Centro Social Las Aves","lat":40.028917,"lng":-3.611774},{"n":"DOMUSVI REAL DELEITE, CENTRO DE DIA / DOMUSVI REAL DELEITE, RESIDENCIA DE PERSONAS MAYORES","lat":40.024713,"lng":-3.609498}]};</script>
 <script src="../../../../../assets/mapa-puntos.js?v=dc5b86f2"></script>
 <script>
 (function () {
