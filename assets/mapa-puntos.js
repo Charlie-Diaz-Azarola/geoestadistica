@@ -20,9 +20,14 @@
         limites.extend(c.getBounds());
       });
     });
+    var esc = function (s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    };
     P.puntos.forEach(function (x) {
+      // x.n: lista de los nombres de los puntos que comparten ubicación; la etiqueta pone uno en cada línea.
+      var nombres = [].concat(x.n).map(esc).join('<br>');
       L.circleMarker([x.lat, x.lng], { radius: 6, color: '#000', weight: 1.5, fillColor: P.color, fillOpacity: 1 })
-        .bindTooltip(x.n, { direction: 'right', offset: [6, 0], className: 'nombre-parroquia' }).addTo(mapa);
+        .bindTooltip(nombres, { direction: 'right', offset: [6, 0], className: 'nombre-parroquia' }).addTo(mapa);
       limites.extend([x.lat, x.lng]);
     });
     ((window.ARC || {}).parroquias || []).forEach(function (p) {
