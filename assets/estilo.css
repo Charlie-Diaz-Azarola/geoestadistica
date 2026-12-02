@@ -269,6 +269,38 @@ body.imprimir { background: #8d8780; }
   .hoja-a4 { margin: 0; box-shadow: none; page-break-inside: avoid; }
 }
 
+/* Barra de navegación (desde el 2-dic-2026) */
+.navegacion { --wi: 4.6rem; --g: 6px; margin: -6px 0 22px; font-size: .8rem; line-height: 1.2; }
+.nav-secciones { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--g);
+  grid-template-columns: var(--wi) repeat(5, minmax(0, 1fr)); }
+.nav-secciones li { margin: 0; display: flex; }
+.nav-secciones a { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px;
+  padding: 6px 4px 5px; text-align: center; background: var(--tarjeta); color: var(--texto); text-decoration: none;
+  border: 1px solid var(--linea); border-radius: 6px; }
+.nav-secciones a:hover, .nav-secciones a:focus { border-color: var(--acento); color: var(--acento); }
+.nav-secciones a.activa { border: 2px solid var(--acento); padding: 5px 3px 4px; color: var(--acento); font-weight: bold; }
+.nav-secciones img { display: block; width: 36px; height: 24px; flex: none; border: 1px solid var(--linea); border-radius: 3px; }
+.nav-secciones svg { display: block; width: 26px; height: 26px; flex: none; fill: var(--acento); }   /* la casa, del color del título */
+.nav-rama { position: relative; margin: 0; padding-top: 24px; }
+.nav-rama::before, .nav-rama::after { box-sizing: border-box; }
+.nav-rama::before { content: ""; position: absolute; top: 0; left: 14px; width: calc(var(--c) - 13px); height: 12px;
+  border-right: 2px solid var(--acento); border-bottom: 2px solid var(--acento); }
+.nav-rama::after { content: ""; position: absolute; top: 10px; left: 14px; height: 14px; border-left: 2px solid var(--acento); }
+.nav-rama > span { display: inline-block; max-width: 100%; padding: 5px 12px; font-size: .9rem; line-height: 1.4;
+  color: var(--suave); background: var(--tarjeta); border: 1px solid var(--linea); border-radius: 6px; }
+.nav-rama.rama-0 { --c: calc(var(--wi) / 2); }
+.nav-rama.rama-1 { --c: calc(var(--wi) + var(--g) + 0.5 * ((100% - var(--wi) - 5 * var(--g)) / 5) + 0 * var(--g)); }
+.nav-rama.rama-2 { --c: calc(var(--wi) + var(--g) + 1.5 * ((100% - var(--wi) - 5 * var(--g)) / 5) + 1 * var(--g)); }
+.nav-rama.rama-3 { --c: calc(var(--wi) + var(--g) + 2.5 * ((100% - var(--wi) - 5 * var(--g)) / 5) + 2 * var(--g)); }
+.nav-rama.rama-4 { --c: calc(var(--wi) + var(--g) + 3.5 * ((100% - var(--wi) - 5 * var(--g)) / 5) + 3 * var(--g)); }
+.nav-rama.rama-5 { --c: calc(var(--wi) + var(--g) + 4.5 * ((100% - var(--wi) - 5 * var(--g)) / 5) + 4 * var(--g)); }
+@media (max-width: 640px) {
+  .navegacion { --wi: calc((100% - 5 * var(--g)) / 6); }
+  .nav-secciones span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .nav-secciones a { justify-content: center; padding: 5px 2px; }
+  .nav-secciones a.activa { padding: 4px 1px; }
+}
+
 .dm-tabla.dm-ancha { width: min(1320px, 100vw - 32px); margin-left: calc((100% - min(1320px, 100vw - 32px)) / 2);
   background: var(--tarjeta); border: 1px solid var(--linea); border-radius: 8px; padding: 4px 10px; }
 .dm-tabla.dm-ancha td:first-child { min-width: 210px; }
