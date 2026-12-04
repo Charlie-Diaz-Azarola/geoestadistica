@@ -123,17 +123,23 @@ cualquier final: <code>futbol*</code> incluye «futbolista») y categorías de Y
 (function () {
   var URL = "https://script.google.com/macros/s/AKfycbxHT0Hgx3qBrISqQ0mcPJCIQbTuf3IO_kkpEwZe4ccQxx93XwTgyrhRnyHsNFBVTPuZ/exec";
   var estado = document.getElementById('et-estado');
-  // Ventana de carga: mientras llegan los datos; si fallan, muestra el error con un botón «Cerrar» y deja el aviso en la página
-  var carga = document.getElementById('et-carga'), cerrar = document.getElementById('et-carga-cerrar');
-  function ocultarCarga() { carga.hidden = true; }
+  // Ventana de aviso: mientras llegan los datos o el resultado de una búsqueda; si fallan, muestra el error con un botón
+  // «Cerrar» (o Esc), y el aviso queda también en la página. volverA: elemento que recibe el foco al cerrarla.
+  var carga = document.getElementById('et-carga'), cerrar = document.getElementById('et-carga-cerrar'), volverA = null;
+  function textosCarga(tit, sub) {
+    document.getElementById('et-carga-tit').textContent = tit;
+    document.getElementById('et-carga-sub').textContent = sub;
+  }
+  function mostrarCarga(tit, sub, foco) {
+    textosCarga(tit, sub); carga.classList.remove('error'); cerrar.hidden = true; volverA = foco || null; carga.hidden = false;
+  }
+  function ocultarCarga() { carga.hidden = true; if (volverA) volverA.focus(); }
+  function errorCarga(tit, t) { textosCarga(tit, t); carga.classList.add('error'); carga.hidden = false; cerrar.hidden = false; cerrar.focus(); }
   cerrar.addEventListener('click', ocultarCarga);
-  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && carga.classList.contains('error')) ocultarCarga(); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !carga.hidden && carga.classList.contains('error')) ocultarCarga(); });
   function aviso(t, err) {
     estado.textContent = t; estado.className = 'et-estado' + (err ? ' error' : ''); estado.hidden = false;
-    carga.classList.add('error');
-    document.getElementById('et-carga-tit').textContent = 'No se han podido mostrar los datos';
-    document.getElementById('et-carga-sub').textContent = t;
-    cerrar.hidden = false; cerrar.focus();
+    errorCarga('No se han podido mostrar los datos', t);
   }
   if (!URL) { aviso('Los datos de este estudio todavía no están disponibles.', true); return; }
 
@@ -351,10 +357,13 @@ cualquier final: <code>futbol*</code> incluye «futbolista») y categorías de Y
       var o = respuestaBusqueda(r, q);
       res.textContent = o.texto; res.className = 'et-res' + (o.error ? ' error' : '');
       resSem.innerHTML = tablaSemanas(r, q) + listaVideos(r, q);
+      if (o.error) errorCarga('No se ha podido hacer la búsqueda', o.texto); else ocultarCarga();
     }
     var reloj = setTimeout(function () { fin(null); }, 20000);
     window[nombre] = fin;
     boton.disabled = true; res.className = 'et-res'; res.textContent = 'Buscando…'; resSem.innerHTML = '';
+    mostrarCarga('Buscando «' + q + '»…', 'Se están contando los vídeos que llevan esa palabra en el título. Puede tardar unos segundos.',
+                 document.getElementById('et-q'));
     sc.src = URL + (URL.indexOf('?') < 0 ? '?' : '&') + 'q=' + encodeURIComponent(q) + '&callback=' + nombre;
     sc.onerror = function () { fin(null); };
     document.head.appendChild(sc);
