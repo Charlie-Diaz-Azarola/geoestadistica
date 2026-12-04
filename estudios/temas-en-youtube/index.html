@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Temas de lo más visto en YouTube · Estudios · Geoestadística de la Diócesis de Getafe</title>
 <meta name="description" content="De qué tratan los vídeos más vistos en España: los temas más presentes en la última consulta y en el último día, la última semana y las últimas cuatro semanas, con datos de YouTube que se actualizan cada hora.">
-<link rel="stylesheet" href="../../assets/estilo.css?v=e0032aba">
+<link rel="stylesheet" href="../../assets/estilo.css?v=ed5482df">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Geoestadística de la Diócesis de Getafe">
 <meta property="og:locale" content="es_ES">
@@ -34,7 +34,15 @@
 <article class="ficha dm">
 <h2>Temas de lo más visto en YouTube en España</h2>
 <p>De qué tratan los vídeos más vistos en España: los temas más presentes en la última consulta y en el último día, la última semana y las últimas cuatro semanas, con datos de YouTube que se actualizan cada hora.</p>
-<p class="et-estado" id="et-estado" role="status" aria-live="polite">Cargando los datos…</p>
+<p class="et-estado" id="et-estado" hidden></p>
+<div class="et-carga" id="et-carga" role="dialog" aria-modal="true" aria-labelledby="et-carga-tit" aria-describedby="et-carga-sub">
+<div class="et-carga-caja" role="status" aria-live="polite">
+<div class="et-giro" aria-hidden="true"></div>
+<p class="et-carga-tit" id="et-carga-tit">Cargando los datos…</p>
+<p class="et-carga-sub" id="et-carga-sub">Se están recibiendo los datos más recientes del estudio. Puede tardar unos segundos.</p>
+<button type="button" id="et-carga-cerrar" hidden>Cerrar</button>
+</div>
+</div>
 <div id="et-panel" hidden>
 <div class="et-controles">
 <div class="filtro" role="group" aria-label="Periodo"><span>Periodo</span>
@@ -115,7 +123,18 @@ cualquier final: <code>futbol*</code> incluye «futbolista») y categorías de Y
 (function () {
   var URL = "https://script.google.com/macros/s/AKfycbxHT0Hgx3qBrISqQ0mcPJCIQbTuf3IO_kkpEwZe4ccQxx93XwTgyrhRnyHsNFBVTPuZ/exec";
   var estado = document.getElementById('et-estado');
-  function aviso(t, err) { estado.textContent = t; estado.className = 'et-estado' + (err ? ' error' : ''); estado.hidden = false; }
+  // Ventana de carga: mientras llegan los datos; si fallan, muestra el error con un botón «Cerrar» y deja el aviso en la página
+  var carga = document.getElementById('et-carga'), cerrar = document.getElementById('et-carga-cerrar');
+  function ocultarCarga() { carga.hidden = true; }
+  cerrar.addEventListener('click', ocultarCarga);
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && carga.classList.contains('error')) ocultarCarga(); });
+  function aviso(t, err) {
+    estado.textContent = t; estado.className = 'et-estado' + (err ? ' error' : ''); estado.hidden = false;
+    carga.classList.add('error');
+    document.getElementById('et-carga-tit').textContent = 'No se han podido mostrar los datos';
+    document.getElementById('et-carga-sub').textContent = t;
+    cerrar.hidden = false; cerrar.focus();
+  }
   if (!URL) { aviso('Los datos de este estudio todavía no están disponibles.', true); return; }
 
   var D = null, sel = { periodo: 'ahora', lista: 'Populares', clas: 'estudio' };
@@ -359,6 +378,7 @@ cualquier final: <code>futbol*</code> incluye «futbolista») y categorías de Y
     D = datos;
     if (!D || !D.ahora) { aviso('El estudio todavía no tiene datos.', true); return; }
     estado.hidden = true;
+    ocultarCarga();
     document.getElementById('et-panel').hidden = false;
     document.getElementById('et-act').textContent = 'Última consulta a YouTube: ' + hora(D.ahora.hora) +
       '. Fuente: ' + D.fuente + '.';
